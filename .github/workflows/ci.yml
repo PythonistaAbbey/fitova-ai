@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2
+      - run: pip install -e "engine[dev,pose]" -e "backend[dev]" mapbox-earcut
+      - run: python scripts/gen_definitions_doc.py --check
+      - run: pytest -q engine/tests backend/tests

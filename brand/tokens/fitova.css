@@ -1,0 +1,52 @@
+/* FITOVA AI design tokens v0.1 */
+:root {
+  --fitova-navy: #0A1423;
+  --fitova-mint: #64E6CE;
+  --fitova-gold: #D4AF37;
+  --fitova-pearl: #F8FAFC;
+  --fitova-mint-ink: #0F766E;
+  --fitova-gold-ink: #8A6D12;
+  --fitova-danger: #B42318;
+
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-input: 8px;
+  --radius-button: 14px;
+  --radius-panel: 20px;
+  --ease-fitova: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* light theme (default) */
+  --bg: var(--fitova-pearl);
+  --fg: var(--fitova-navy);
+  --accent: var(--fitova-mint-ink);
+  --accent-premium: var(--fitova-gold-ink);
+  --glass-bg: rgb(248 250 252 / 0.7);
+  --glass-border: rgb(10 20 35 / 0.08);
+  --status-ok: #0F766E;
+  --status-review: #8A6D12;
+  --status-manual: #B42318;
+}
+
+[data-theme="dark"] {
+  --bg: var(--fitova-navy);
+  --fg: var(--fitova-pearl);
+  --accent: var(--fitova-mint);
+  --accent-premium: var(--fitova-gold);
+  --glass-bg: rgb(10 20 35 / 0.55);
+  --glass-border: rgb(100 230 206 / 0.18);
+  --status-ok: #64E6CE;
+  --status-review: #D4AF37;
+  --status-manual: #F59E9E;
+}
+
+.fitova-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fitova-glass { backdrop-filter: none; background: var(--bg); }
+}

@@ -1,0 +1,21 @@
+# Development stack. Not for production: dev auth is enabled and uploads are not malware-scanned.
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env.example
+    ports: ["8000:8000"]
+    volumes: ["storage:/data/storage"]
+    depends_on: [db, redis]
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: fitova, POSTGRES_PASSWORD: fitova, POSTGRES_DB: fitova }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7.2
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: fitova, MINIO_ROOT_PASSWORD: fitova-dev-only }
+    ports: ["9000:9000", "9001:9001"]
+    volumes: ["minio:/data"]
+volumes: { storage: {}, pgdata: {}, minio: {} }

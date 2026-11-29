@@ -1,0 +1,59 @@
+import cv2
+import numpy as np
+
+from conftest import make_pose
+from fitova_engine.pipeline.pose import FramePoses
+from fitova_engine.quality import IssueCode, assess_capture, assess_frame
+from fitova_engine.quality.metrics import frame_metrics, global_shift
+
+
+def textured(seed=0, shape=(1280, 720), mean=128):
+    rng = np.random.default_rng(seed)
+    base = rng.normal(mean, 40, (shape[0] // 8, shape[1] // 8))
+    img = cv2.resize(np.clip(base, 0, 255).astype(np.uint8), (shape[1], shape[0]), interpolation=cv2.INTER_CUBIC)
+    return cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+
+
+def codes(report):
+    return {i.code for i in report.issues}
+
+
+def test_good_frame_passes(good_frame_poses):
+    r = assess_frame(frame_metrics(textured()), good_frame_poses)
+    assert not r.blocking, r.issues
+
+
+def test_dark_and_blurred_frames_are_blocked(good_frame_poses):
+    dark = (textured() * 0.2).astype(np.uint8)
+    assert IssueCode.LOW_LIGHT in codes(assess_frame(frame_metrics(dark), good_frame_poses))
+    blurred = cv2.GaussianBlur(textured(), (0, 0), 12)
+    r = assess_frame(frame_metrics(blurred), good_frame_poses)
+    assert IssueCode.MOTION_BLUR in codes(r) and r.blocking
+
+
+def test_framing_people_and_arms():
+    m = frame_metrics(textured())
+    assert IssueCode.FEET_OUT_OF_FRAME in codes(assess_frame(m, FramePoses(1080, 1920, [make_pose(bottom=1.0)])))
+    assert IssueCode.HEAD_OUT_OF_FRAME in codes(assess_frame(m, FramePoses(1080, 1920, [make_pose(top=0.0)])))
+    assert IssueCode.MULTIPLE_PEOPLE in codes(assess_frame(m, FramePoses(1080, 1920, [make_pose(), make_pose(cx=0.2)])))
+    assert IssueCode.ARMS_TOO_CLOSE in codes(assess_frame(m, FramePoses(1080, 1920, [make_pose(arm_abduction=0.0)])))
+    assert IssueCode.NO_PERSON in codes(assess_frame(m, FramePoses(1080, 1920, [])))
+    assert IssueCode.OCCLUDED_LANDMARKS in codes(assess_frame(m, FramePoses(1080, 1920, [make_pose(visibility=0.1)])))
+
+
+def test_camera_shift_is_measured():
+    a = textured(1)
+    M = np.float32([[1, 0, 6], [0, 1, -4]])
+    b = cv2.warpAffine(a, M, (a.shape[1], a.shape[0]), borderMode=cv2.BORDER_REFLECT)
+    dx, dy = global_shift(a, b)
+    assert abs(dx - 6) < 0.5 and abs(dy + 4) < 0.5
+
+
+def test_capture_level_checks():
+    ok_frames = []
+    r = assess_capture(ok_frames, ["front", "diagonal_front_left"], [0.5, 4.2], [1000, 1100], has_calibration=False)
+    c = codes(r)
+    assert {IssueCode.INSUFFICIENT_VIEWS, IssueCode.CAMERA_MOVED, IssueCode.DISTANCE_CHANGED,
+            IssueCode.MISSING_CALIBRATION} <= c
+    # unimplemented checks are reported, never silently passed
+    assert IssueCode.NOT_ASSESSED in c
