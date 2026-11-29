@@ -18,7 +18,7 @@ from fitova_engine.pipeline.video import annotate_metrics, drop_redundant, probe
 from fitova_engine.quality import assess_capture, assess_frame, manual_required_measurements
 import cv2
 
-from fitova_engine.quality.assess import sustained_drift
+from fitova_engine.quality.assess import THRESHOLDS, sustained_drift
 from fitova_engine.quality.metrics import global_shift, lower_silhouette, register_background
 
 STAGES = {
@@ -43,7 +43,7 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
         detector = MediaPipePoseDetector("full")
 
     frame_reports, bins, heights, shifts, drifts = [], [], [], [], []
-    lower_runs, tracking_lost = [], []
+    lower_knee, lower_shin, tracking_lost = [], [], []
     ref_img = ref_bg = None
     kernel = np.ones((25, 25), np.uint8)
     try:
@@ -69,9 +69,10 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
                     m = None
                 tracking_lost.append(len(poses.people) != 1)
                 if len(poses.people) == 1 and f.orientation in ("front", "back") and m is not None:
-                    ls = lower_silhouette(m)
-                    if ls is not None:
-                        lower_runs.append(ls.single_wide_run)
+                    for level, out in ((THRESHOLDS["knee_level"], lower_knee), (THRESHOLDS["shin_level"], lower_shin)):
+                        ls = lower_silhouette(m, level=level)
+                        if ls is not None:
+                            out.append(ls.single_wide_run)
                 frame_reports.append(assess_frame(f.metrics, poses, frontal=frontal))
             bg = None
             if poses is not None and poses.people and poses.people[0].mask is not None:
@@ -99,7 +100,7 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
         cap.add(IssueCode.NOT_ASSESSED, Severity.BLOCKING, "pose detection disabled: framing and view coverage unchecked")
     else:
         cap = assess_capture(frame_reports, bins, shifts, heights, has_calibration, self_rotation,
-                             camera_drift_frac=drifts, lower_single_wide_run=lower_runs,
+                             camera_drift_frac=drifts, lower_merged_knee=lower_knee, lower_merged_shin=lower_shin,
                              tracking_lost=tracking_lost)
 
     issues = [{"code": i.code.value, "severity": i.severity.value, "detail": i.detail, "guidance": i.guidance}
@@ -121,7 +122,8 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
                                               / np.median(heights)), 1)
         if len(heights) >= 2 else None,
         "tracking_loss_pct": round(100 * sum(tracking_lost) / len(tracking_lost), 1) if tracking_lost else None,
-        "loose_lower_garment_share_pct": round(100 * sum(lower_runs) / len(lower_runs), 1) if lower_runs else None,
+        "legs_merged_at_knee_pct": round(100 * sum(lower_knee) / len(lower_knee), 1) if lower_knee else None,
+        "legs_merged_at_shin_pct": round(100 * sum(lower_shin) / len(lower_shin), 1) if lower_shin else None,
         "manual_required_measurements": sorted(manual_required_measurements(cap)),
         "median_sharpness": float(np.median([f.metrics.sharpness for f in frames])) if frames else None,
         "stages": STAGES,

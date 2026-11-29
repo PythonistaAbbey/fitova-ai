@@ -34,18 +34,24 @@ THRESHOLDS = {
     "max_camera_shift_px": 3.0,  # per sampled frame pair, self-rotation mode
     "max_camera_drift_frac": 0.01,  # background displacement vs the first frame, as a fraction of frame height
     "max_scale_change": 0.06,  # relative change of body pixel height across capture (distance consistency)
-    "max_loose_lower_share": 0.6,  # share of frontal frames whose shins merge into one wide silhouette
+    "max_loose_lower_share": 0.6,  # share of front/back frames whose legs merge into one wide silhouette
+    "knee_level": 0.72,  # silhouette levels (0 = head top, 1 = soles) checked for separate legs
+    "shin_level": 0.86,
     "min_frontal_frames_for_garment_check": 5,
-    "max_tracking_loss_share": 0.10,
-    "frequent_frame_issue_share": 0.25,  # per-frame issue seen this often is repeated as a capture-level warning  # share of frames with no person or more than one person detected
+    "max_tracking_loss_share": 0.10,  # share of frames with no person or more than one person detected
+    "frequent_frame_issue_share": 0.25,  # per-frame issue seen this often is repeated as a capture-level warning
 }
 
-# Measurements that a loose lower garment (robe, abaya, jilbab, long or full skirt) hides.
-# Lengths that end at the floor or at landmarks above the hip remain measurable.
-LOOSE_LOWER_AFFECTED = (
-    "full_hip_circ", "seat_circ", "upper_thigh_circ", "mid_thigh_circ", "knee_circ", "calf_circ",
-    "ankle_circ", "inseam", "front_rise", "back_rise", "crotch_depth",
+# Measurements hidden when the legs merge into one silhouette at knee level
+# (skirt, dress, robe, abaya, wide trousers). Lengths that end at the floor or at
+# landmarks above the hip remain measurable.
+KNEE_LEVEL_AFFECTED = (
+    "full_hip_circ", "seat_circ", "upper_thigh_circ", "mid_thigh_circ", "knee_circ",
+    "inseam", "front_rise", "back_rise", "crotch_depth",
 )
+# Additionally hidden when the garment reaches the shins (floor-length robe, maxi skirt).
+SHIN_LEVEL_AFFECTED = ("calf_circ", "ankle_circ")
+LOOSE_LOWER_AFFECTED = KNEE_LEVEL_AFFECTED + SHIN_LEVEL_AFFECTED
 
 
 class Severity(str, Enum):
@@ -92,8 +98,9 @@ GUIDANCE = {  # i18n keys -> English default text
     IssueCode.DISTANCE_CHANGED: "Stay on the same spot while you turn.",
     IssueCode.TRACKING_UNSTABLE: ("The body could not be tracked reliably. Stand alone in front of a plain wall, "
                                   "in clothing that contrasts with it."),
-    IssueCode.LOOSE_LOWER_GARMENT: ("Your clothing hides the shape of your legs and hips, so those measurements "
-                                    "need a tape measure. Lengths can still be measured."),
+    IssueCode.LOOSE_LOWER_GARMENT: ("Your skirt, robe or loose trousers hide the shape of your hips and legs, so "
+                                    "those measurements need a tape measure. Lengths can still be measured. "
+                                    "In trousers, stand with your feet slightly apart."),
     IssueCode.INSUFFICIENT_VIEWS: "Turn slowly through a full circle so front, sides and back are captured.",
     IssueCode.MISSING_CALIBRATION: "Your scan requires calibration: enter your height or place the calibration sheet.",
     IssueCode.NOT_ASSESSED: "This check is not available yet.",
@@ -225,7 +232,8 @@ def assess_capture(
     has_calibration: bool,
     self_rotation: bool = True,
     camera_drift_frac: list[float | None] | None = None,
-    lower_single_wide_run: list[bool] | None = None,
+    lower_merged_knee: list[bool] | None = None,
+    lower_merged_shin: list[bool] | None = None,
     tracking_lost: list[bool] | None = None,
 ) -> QualityReport:
     """Whole-capture checks: view coverage, camera stability, distance consistency, calibration."""
@@ -270,15 +278,21 @@ def assess_capture(
         if share > T["max_tracking_loss_share"]:
             r.add(IssueCode.TRACKING_UNSTABLE, Severity.BLOCKING,
                   f"no person or several people detected in {share:.0%} of frames")
-    if lower_single_wide_run is None:
+    knee, shin = lower_merged_knee, lower_merged_shin
+    if knee is None:
         r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "loose lower garment check")
-    elif len(lower_single_wide_run) < T["min_frontal_frames_for_garment_check"]:
+    elif len(knee) < T["min_frontal_frames_for_garment_check"]:
         r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "loose lower garment check: too few front or back views")
-    elif sum(lower_single_wide_run) / len(lower_single_wide_run) >= T["max_loose_lower_share"]:
-        # A warning, not a block: lengths stay measurable; the affected girths are
-        # forced to manual entry by measurement gating (see manual_required_measurements).
-        r.add(IssueCode.LOOSE_LOWER_GARMENT, Severity.WARNING,
-              "manual: " + ", ".join(LOOSE_LOWER_AFFECTED))
+    else:
+        hidden: tuple[str, ...] = ()
+        if sum(knee) / len(knee) >= T["max_loose_lower_share"]:
+            hidden += KNEE_LEVEL_AFFECTED
+        if shin and sum(shin) / len(shin) >= T["max_loose_lower_share"]:
+            hidden += SHIN_LEVEL_AFFECTED
+        if hidden:
+            # A warning, not a block: lengths stay measurable; the hidden girths are
+            # forced to manual entry by measurement gating (see manual_required_measurements).
+            r.add(IssueCode.LOOSE_LOWER_GARMENT, Severity.WARNING, "manual: " + ", ".join(hidden))
     if not has_calibration:
         r.add(IssueCode.MISSING_CALIBRATION, Severity.BLOCKING)
     # Checks we do not implement yet are reported, not silently passed.
@@ -289,6 +303,7 @@ def assess_capture(
 def manual_required_measurements(report: QualityReport) -> set[str]:
     """Measurement ids (without side suffix) that must be taken by hand because of capture conditions."""
     out: set[str] = set()
-    if any(i.code == IssueCode.LOOSE_LOWER_GARMENT for i in report.issues):
-        out.update(LOOSE_LOWER_AFFECTED)
+    for i in report.issues:
+        if i.code == IssueCode.LOOSE_LOWER_GARMENT and i.detail.startswith("manual: "):
+            out.update(x.strip() for x in i.detail.removeprefix("manual: ").split(","))
     return out

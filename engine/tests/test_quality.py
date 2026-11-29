@@ -140,17 +140,19 @@ def test_lower_silhouette_separates_legs_from_robe():
 def test_loose_lower_garment_makes_lower_girths_manual():
     from fitova_engine.quality import manual_required_measurements
 
-    r = assess_capture([], [], [], [], True, lower_single_wide_run=[True] * 8 + [False] * 2)
+    r = assess_capture([], [], [], [], True, lower_merged_knee=[True] * 8 + [False] * 2,
+                       lower_merged_shin=[True] * 8 + [False] * 2)
     issue = next(i for i in r.issues if i.code == IssueCode.LOOSE_LOWER_GARMENT)
     assert issue.severity.value == "warning"  # lengths remain measurable
     manual = manual_required_measurements(r)
     assert {"seat_circ", "inseam", "calf_circ"} <= manual and "stature" not in manual
 
-    fitted = assess_capture([], [], [], [], True, lower_single_wide_run=[False] * 9 + [True])
+    fitted = assess_capture([], [], [], [], True, lower_merged_knee=[False] * 9 + [True],
+                            lower_merged_shin=[False] * 10)
     assert IssueCode.LOOSE_LOWER_GARMENT not in codes(fitted)
     assert not manual_required_measurements(fitted)
 
-    few = assess_capture([], [], [], [], True, lower_single_wide_run=[True, True])
+    few = assess_capture([], [], [], [], True, lower_merged_knee=[True, True])
     assert any(i.code == IssueCode.NOT_ASSESSED and "loose lower" in i.detail for i in few.issues)
 
 
@@ -186,3 +188,21 @@ def test_frequent_frame_issue_is_summarised():
     w = [i for i in r.issues if i.code == IssueCode.FEET_OUT_OF_FRAME]
     assert w and w[0].severity == Severity.WARNING and "33%" in w[0].detail
     assert IssueCode.FEET_OUT_OF_FRAME not in codes(assess_capture([bad] + [good] * 4, ["front"], [], [], True))
+
+
+def test_knee_length_skirt_keeps_calves_automatic():
+    from fitova_engine.quality import manual_required_measurements
+
+    r = assess_capture([], [], [], [], True, lower_merged_knee=[True] * 10, lower_merged_shin=[False] * 10)
+    manual = manual_required_measurements(r)
+    assert {"seat_circ", "knee_circ", "inseam"} <= manual
+    assert "calf_circ" not in manual and "ankle_circ" not in manual
+
+
+def test_skirt_silhouette_merges_at_knee_but_not_shin():
+    from fitova_engine.quality.metrics import lower_silhouette
+
+    m = _silhouette(True)
+    m[220:330, 50:150] = 1  # knee-length flared skirt over separate legs
+    assert lower_silhouette(m, level=0.72).single_wide_run
+    assert not lower_silhouette(m, level=0.86).single_wide_run
