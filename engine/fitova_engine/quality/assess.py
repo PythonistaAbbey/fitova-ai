@@ -30,6 +30,7 @@ THRESHOLDS = {
     "min_body_height_fraction": 0.55,
     "max_body_height_fraction": 0.95,
     "min_arm_abduction_deg": 12.0,
+    "max_arm_abduction_deg": 60.0,  # protocol is an A-pose (~20-30 deg); a T-pose distorts shoulders and chest
     "max_camera_shift_px": 3.0,  # per sampled frame pair, self-rotation mode
     "max_scale_change": 0.06,  # relative change of body pixel height across capture (distance consistency)
 }
@@ -52,6 +53,7 @@ class IssueCode(str, Enum):
     MOTION_BLUR = "motion_blur"
     OCCLUDED_LANDMARKS = "occluded_landmarks"
     ARMS_TOO_CLOSE = "arms_too_close"
+    ARMS_TOO_HIGH = "arms_too_high"
     CAMERA_MOVED = "camera_moved"
     DISTANCE_CHANGED = "distance_changed"
     INSUFFICIENT_VIEWS = "insufficient_views"
@@ -71,6 +73,7 @@ GUIDANCE = {  # i18n keys -> English default text
     IssueCode.MOTION_BLUR: "Please remain stationary or rotate more slowly.",
     IssueCode.OCCLUDED_LANDMARKS: "Part of your body is hidden. Make sure nothing blocks the camera.",
     IssueCode.ARMS_TOO_CLOSE: "Move your arms slightly away from your body.",
+    IssueCode.ARMS_TOO_HIGH: "Lower your arms: hold them slightly away from your sides, not straight out.",
     IssueCode.CAMERA_MOVED: "The camera moved. Place the phone on a stable surface and restart.",
     IssueCode.DISTANCE_CHANGED: "Stay on the same spot while you turn.",
     IssueCode.INSUFFICIENT_VIEWS: "Turn slowly through a full circle so front, sides and back are captured.",
@@ -173,8 +176,11 @@ def assess_frame(metrics: FrameMetrics, poses: FramePoses, frontal: bool = True)
             sx = poses.width / poses.height
             upper = upper * np.array([sx, 1.0])
             trunk = trunk * np.array([sx, 1.0])
-            if _angle_deg(upper, trunk) < T["min_arm_abduction_deg"]:
+            ang = _angle_deg(upper, trunk)
+            if ang < T["min_arm_abduction_deg"]:
                 r.add(IssueCode.ARMS_TOO_CLOSE, Severity.WARNING, s)
+            elif ang > T["max_arm_abduction_deg"]:
+                r.add(IssueCode.ARMS_TOO_HIGH, Severity.WARNING, s)
     return r
 
 

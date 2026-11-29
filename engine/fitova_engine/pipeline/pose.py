@@ -121,12 +121,22 @@ class MediaPipePoseDetector:
                 world = np.array([[p.x, p.y, p.z] for p in res.pose_world_landmarks[i]])
             mask = None
             if res.segmentation_masks:
-                mask = res.segmentation_masks[i].numpy_view().astype(np.float32)
+                mask = to_2d_mask(res.segmentation_masks[i].numpy_view())
             people.append(PoseObservation(xyv, world, mask, self.name))
         return FramePoses(bgr.shape[1], bgr.shape[0], people)
 
     def close(self) -> None:
         self._lm.close()
+
+
+def to_2d_mask(m: np.ndarray) -> np.ndarray:
+    """MediaPipe returns (H, W, 1) masks; the engine contract is a 2-D float (H, W) mask."""
+    m = np.asarray(m, dtype=np.float32)
+    if m.ndim == 3 and m.shape[2] == 1:
+        m = m[:, :, 0]
+    if m.ndim != 2:
+        raise ValueError(f"unexpected mask shape {m.shape}")
+    return m
 
 
 def ensure_model(variant: str) -> str:

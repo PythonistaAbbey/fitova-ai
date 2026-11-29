@@ -36,3 +36,11 @@ def test_mediapipe_adapter_on_blank_image_finds_nobody():
     res = det.detect(np.full((640, 480, 3), 200, np.uint8))
     det.close()
     assert res.people == []
+
+
+def test_mediapipe_mask_shape_is_normalised_to_2d():
+    from fitova_engine.pipeline.pose import to_2d_mask
+    assert to_2d_mask(np.zeros((640, 360, 1))).shape == (640, 360)
+    assert to_2d_mask(np.zeros((640, 360))).shape == (640, 360)
+    with pytest.raises(ValueError):
+        to_2d_mask(np.zeros((640, 360, 3)))

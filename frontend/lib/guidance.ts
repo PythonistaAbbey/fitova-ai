@@ -23,11 +23,12 @@ export const THRESHOLDS = {
   minBodyFraction: 0.55,
   maxBodyFraction: 0.95,
   minArmAbductionDeg: 12,
+  maxArmAbductionDeg: 60,
 };
 
 export type IssueCode =
   | "no_person" | "multiple_people" | "head_out_of_frame" | "feet_out_of_frame" | "too_close" | "too_far"
-  | "low_light" | "overexposed" | "occluded_landmarks" | "arms_too_close" | "hold_still";
+  | "low_light" | "overexposed" | "occluded_landmarks" | "arms_too_close" | "arms_too_high" | "hold_still";
 
 export type Issue = { code: IssueCode; blocking: boolean };
 
@@ -42,13 +43,14 @@ export const MESSAGES: Record<IssueCode, string> = {
   overexposed: "The image is too bright. Avoid strong light behind or directly on you.",
   occluded_landmarks: "Part of your body is hidden. Make sure nothing blocks the camera.",
   arms_too_close: "Move your arms slightly away from your body.",
+  arms_too_high: "Lower your arms: hold them slightly away from your sides, not straight out.",
   hold_still: "Please remain stationary.",
 };
 
 /** Priority order: the single most important instruction is shown/spoken first. */
 const PRIORITY: IssueCode[] = [
   "low_light", "overexposed", "no_person", "multiple_people", "feet_out_of_frame", "head_out_of_frame",
-  "too_close", "too_far", "occluded_landmarks", "arms_too_close", "hold_still",
+  "too_close", "too_far", "occluded_landmarks", "arms_too_close", "arms_too_high", "hold_still",
 ];
 
 export function topIssue(issues: Issue[]): Issue | null {
@@ -121,6 +123,10 @@ export function assessLive(f: FrameInput): Issue[] {
       const a = angleDeg((lm[e].x - lm[s].x) * f.aspect, lm[e].y - lm[s].y, (lm[h].x - lm[s].x) * f.aspect, lm[h].y - lm[s].y);
       if (a < T.minArmAbductionDeg) {
         out.push({ code: "arms_too_close", blocking: false });
+        break;
+      }
+      if (a > T.maxArmAbductionDeg) {
+        out.push({ code: "arms_too_high", blocking: false });
         break;
       }
     }

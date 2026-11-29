@@ -39,6 +39,9 @@ describe("assessLive", () => {
     expect(codes([])).toEqual(["no_person"]);
     expect(codes([pose(), pose({ cx: 0.2 })])).toContain("multiple_people");
     expect(codes([pose({ abduction: 0 })])).toContain("arms_too_close");
+    const t = pose();
+    t[LM.leftElbow] = { x: t[LM.leftShoulder].x + 0.2, y: t[LM.leftShoulder].y, visibility: 1 };
+    expect(codes([t])).toContain("arms_too_high");
     expect(codes([pose({ vis: 0.1 })])).toContain("occluded_landmarks");
     expect(codes([pose()], { luma: 30 })).toContain("low_light");
   });

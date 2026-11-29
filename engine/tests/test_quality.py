@@ -57,3 +57,15 @@ def test_capture_level_checks():
             IssueCode.MISSING_CALIBRATION} <= c
     # unimplemented checks are reported, never silently passed
     assert IssueCode.NOT_ASSESSED in c
+
+
+def test_t_pose_is_flagged():
+    from conftest import make_pose
+    m = frame_metrics(textured())
+    # elbows level with shoulders: arms straight out
+    p = make_pose()
+    from fitova_engine.pipeline.pose import IDX
+    for side, sgn in (("left", 1), ("right", -1)):
+        sh = p.image_xyv[IDX[f"{side}_shoulder"]]
+        p.image_xyv[IDX[f"{side}_elbow"], :2] = (sh[0] + sgn * 0.12, sh[1])
+    assert IssueCode.ARMS_TOO_HIGH in codes(assess_frame(m, FramePoses(1080, 1920, [p])))
