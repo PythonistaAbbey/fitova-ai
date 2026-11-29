@@ -34,6 +34,21 @@ class Frame:
     extra: dict = field(default_factory=dict)
 
 
+def _scan_duration(path: str) -> tuple[int, float]:
+    """Decode-pass fallback for files without reliable headers (e.g. browser MediaRecorder WebM)."""
+    cap = cv2.VideoCapture(path)
+    n, last_ms = 0, 0.0
+    try:
+        while cap.grab():
+            n += 1
+            last_ms = max(last_ms, cap.get(cv2.CAP_PROP_POS_MSEC) or 0.0)
+            if last_ms > MAX_DURATION_S * 1000 * 1.5:
+                break
+    finally:
+        cap.release()
+    return n, last_ms / 1000.0
+
+
 def probe(path: str) -> VideoInfo:
     cap = cv2.VideoCapture(path)
     if not cap.isOpened():
@@ -46,10 +61,15 @@ def probe(path: str) -> VideoInfo:
         rot = int(cap.get(cv2.CAP_PROP_ORIENTATION_META) or 0)
     finally:
         cap.release()
-    if fps <= 0 or n <= 0 or w <= 0 or h <= 0:
+    if w <= 0 or h <= 0:
         raise ValueError("video has no decodable frames")
     if w * h > MAX_PIXELS:
         raise ValueError("video resolution exceeds limit")
+    if n <= 0 or not (0 < fps <= 240):
+        n, dur = _scan_duration(path)
+        if n <= 0:
+            raise ValueError("video has no decodable frames")
+        fps = n / dur if dur > 0 else 30.0
     dur = n / fps
     if dur > MAX_DURATION_S:
         raise ValueError(f"video longer than {MAX_DURATION_S:.0f}s")
@@ -57,20 +77,24 @@ def probe(path: str) -> VideoInfo:
 
 
 def sample_frames(path: str, target_fps: float = 4.0) -> Iterator[Frame]:
-    """Decode and yield frames at ~``target_fps``. OpenCV applies orientation metadata by default."""
+    """Decode and yield frames at ~``target_fps`` using presentation timestamps (robust to VFR).
+
+    OpenCV applies orientation metadata by default.
+    """
     info = probe(path)
-    step = max(1, int(round(info.fps / target_fps)))
+    step_ms = 1000.0 / target_fps
     cap = cv2.VideoCapture(path)
     try:
-        i = 0
-        while True:
-            ok = cap.grab()
-            if not ok:
-                break
-            if i % step == 0:
+        i, next_ms = 0, 0.0
+        while cap.grab():
+            t_ms = cap.get(cv2.CAP_PROP_POS_MSEC)
+            if not t_ms and i > 0:  # no timestamps available: fall back to nominal fps
+                t_ms = i * 1000.0 / info.fps
+            if t_ms + 1e-6 >= next_ms:
                 ok, img = cap.retrieve()
                 if ok:
-                    yield Frame(i, i / info.fps, img)
+                    yield Frame(i, t_ms / 1000.0, img)
+                next_ms += step_ms * max(1, int((t_ms - next_ms) // step_ms) + 1)
             i += 1
     finally:
         cap.release()

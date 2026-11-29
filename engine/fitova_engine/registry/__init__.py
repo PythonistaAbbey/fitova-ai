@@ -35,6 +35,7 @@ class MeasurementDefinition(BaseModel):
     iso_8559_1_term: str | None = None
     provisional_target_mae_cm: float | None = None
     notes: str = ""
+    aliases: tuple[str, ...] = ()
 
     @property
     def key(self) -> str:

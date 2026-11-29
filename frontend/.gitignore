@@ -1,0 +1,10 @@
+node_modules/
+.next/
+public/mediapipe/
+public/models/
+next-env.d.ts
+*.tsbuildinfo
+.env.local
+e2e/*.y4m
+test-results/
+playwright-report/

@@ -8,3 +8,5 @@ __pycache__/
 .env
 node_modules/
 .next/
+backend/e2e.db
+backend/.e2e-storage/

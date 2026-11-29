@@ -55,7 +55,7 @@ flowchart LR
 fitova-ai/
   engine/        Python package fitova_engine (CV, calibration, geometry, quality, validation stats)
   backend/       FastAPI app (API, DB models, processing orchestration)
-  frontend/      Next.js PWA (Milestone 2, next checkpoint)
+  frontend/      Next.js PWA: marketing pages, scan wizard, on-device guidance (lib/guidance.ts mirrors the engine)
   brand/         Logo and icon (SVG masters)
   docs/          PRD, architecture, feasibility, definitions, validation, licensing, security, roadmap, design system
   scripts/       Utilities (registry docs generation, calibration sheet export)

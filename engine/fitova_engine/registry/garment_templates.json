@@ -1,0 +1,1400 @@
+{
+  "templates_version": "0.1.0",
+  "status": "draft: measurement sets proposed by engineering; to be reviewed by a panel of women and men tailors in M5",
+  "principle": "Templates are chosen by garment, never by the wearer's gender. Upper-body girth is chest-based, bust-based or both, as the customer prefers.",
+  "templates": [
+    {
+      "id": "agbada",
+      "name": "Agbada (with inner top and trousers)",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "traditional_loose",
+        "regular",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "senator",
+      "name": "Senator wear",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "torso_length",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "hip",
+        "thigh",
+        "knee"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "kaftan",
+      "name": "Kaftan",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "knee",
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "buba_sokoto",
+      "name": "Buba and Sokoto",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "ankle_circ_left",
+        "ankle_circ_right",
+        "back_rise",
+        "bust_point_distance",
+        "calf_circ_left",
+        "calf_circ_right",
+        "crotch_depth",
+        "front_rise",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "hip",
+        "thigh"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "aso_ebi",
+      "name": "Aso Ebi (custom occasion outfit)",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "high_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "outseam",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "knee",
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": "Style varies widely (gown, skirt-and-blouse, agbada, kaftan): the tailor extends the set per design."
+    },
+    {
+      "id": "iro_buba",
+      "name": "Iro and Buba",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "high_hip_circ",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "dashiki",
+      "name": "Dashiki",
+      "family": "african",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "torso_length",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "hip",
+        "thigh",
+        "knee"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "thobe",
+      "name": "Thobe",
+      "family": "middle_eastern",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "bust_point_distance",
+        "neck_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "jubbah",
+      "name": "Jubbah",
+      "family": "middle_eastern",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "abaya",
+      "name": "Abaya",
+      "family": "middle_eastern",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "high_hip_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "jalabiya",
+      "name": "Jalabiya",
+      "family": "middle_eastern",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "kurta",
+      "name": "Kurta",
+      "family": "south_asian",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "torso_length",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_knee",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "length_preferences": [
+        "hip",
+        "thigh",
+        "knee",
+        "midi"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "shalwar_kameez",
+      "name": "Shalwar Kameez",
+      "family": "south_asian",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "ankle_circ_left",
+        "ankle_circ_right",
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_knee",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "thigh",
+        "knee",
+        "midi"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "suit",
+      "name": "Business suit (jacket and trousers or skirt)",
+      "family": "western",
+      "mandatory": [
+        "across_back_width",
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "chest_width",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_length_left",
+        "shoulder_length_right",
+        "shoulder_slope_left",
+        "shoulder_slope_right",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "blazer",
+      "name": "Blazer",
+      "family": "western",
+      "mandatory": [
+        "across_back_width",
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "bust_point_distance",
+        "shoulder_length_left",
+        "shoulder_length_right",
+        "shoulder_slope_left",
+        "shoulder_slope_right",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "shirt",
+      "name": "Shirt / blouse",
+      "family": "western",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "neck_circ",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "across_back_width",
+        "bust_point_distance",
+        "full_hip_circ",
+        "shoulder_length_left",
+        "shoulder_length_right",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "hip",
+        "thigh"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "trousers",
+      "name": "Trousers",
+      "family": "western",
+      "mandatory": [
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "outseam",
+        "seat_circ",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [],
+      "optional": [
+        "ankle_circ_left",
+        "ankle_circ_right",
+        "back_rise",
+        "calf_circ_left",
+        "calf_circ_right",
+        "crotch_depth",
+        "front_rise",
+        "high_hip_circ",
+        "mid_thigh_circ_left",
+        "mid_thigh_circ_right",
+        "trouser_waist_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "jeans",
+      "name": "Jeans",
+      "family": "western",
+      "mandatory": [
+        "full_hip_circ",
+        "high_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "outseam",
+        "seat_circ",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [],
+      "optional": [
+        "back_rise",
+        "calf_circ_left",
+        "calf_circ_right",
+        "front_rise",
+        "mid_thigh_circ_left",
+        "mid_thigh_circ_right",
+        "trouser_waist_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "dress",
+      "name": "Dress",
+      "family": "western",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "high_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "waist_to_hip_length"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_floor",
+        "shoulder_to_knee",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ",
+        "waist_to_floor",
+        "waist_to_knee"
+      ],
+      "length_preferences": [
+        "mini",
+        "knee",
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "skirt",
+      "name": "Skirt",
+      "family": "western",
+      "mandatory": [
+        "full_hip_circ",
+        "high_hip_circ",
+        "natural_waist_circ",
+        "waist_to_hip_length"
+      ],
+      "choose_one_or_more_of": [],
+      "optional": [
+        "seat_circ",
+        "trouser_waist_circ",
+        "waist_to_floor",
+        "waist_to_knee"
+      ],
+      "length_preferences": [
+        "mini",
+        "knee",
+        "midi",
+        "ankle",
+        "floor"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "jacket",
+      "name": "Jacket",
+      "family": "western",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "across_back_width",
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "regular",
+        "relaxed",
+        "oversized",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "polo",
+      "name": "Polo shirt",
+      "family": "western",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "neck_circ",
+        "sleeve_length_left",
+        "sleeve_length_right"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "school_uniform",
+      "name": "School uniform",
+      "family": "specialised",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": "Adults only at launch: uniforms for minors are out of scope until a separate child-safeguarding review."
+    },
+    {
+      "id": "corporate_uniform",
+      "name": "Corporate uniform",
+      "family": "specialised",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding garment",
+      "family": "specialised",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "high_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_to_floor",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor",
+        "wrist_circ_left",
+        "wrist_circ_right"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "abdominal_circ",
+        "across_back_width",
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_length_left",
+        "shoulder_length_right",
+        "shoulder_slope_left",
+        "shoulder_slope_right",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [
+        "knee",
+        "midi",
+        "ankle",
+        "floor",
+        "train"
+      ],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed",
+        "oversized",
+        "traditional_loose",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": "Always requires a physical fitting before final cut."
+    },
+    {
+      "id": "sportswear",
+      "name": "Sportswear",
+      "family": "specialised",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "bust_point_distance",
+        "calf_circ_left",
+        "calf_circ_right",
+        "mid_thigh_circ_left",
+        "mid_thigh_circ_right",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "slim",
+        "regular",
+        "relaxed"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    },
+    {
+      "id": "workwear",
+      "name": "Workwear",
+      "family": "specialised",
+      "mandatory": [
+        "arm_length_left",
+        "arm_length_right",
+        "back_length",
+        "full_hip_circ",
+        "inseam",
+        "knee_circ_left",
+        "knee_circ_right",
+        "natural_waist_circ",
+        "neck_base_circ",
+        "outseam",
+        "shoulder_width",
+        "sleeve_length_left",
+        "sleeve_length_right",
+        "upper_arm_circ_left",
+        "upper_arm_circ_right",
+        "upper_thigh_circ_left",
+        "upper_thigh_circ_right",
+        "waist_to_floor"
+      ],
+      "choose_one_or_more_of": [
+        [
+          "chest_circ",
+          "bust_circ"
+        ]
+      ],
+      "optional": [
+        "back_rise",
+        "bust_point_distance",
+        "front_rise",
+        "seat_circ",
+        "shoulder_to_bust_left",
+        "shoulder_to_bust_right",
+        "shoulder_to_waist_left",
+        "shoulder_to_waist_right",
+        "underbust_circ",
+        "upper_chest_circ"
+      ],
+      "length_preferences": [],
+      "fit_categories": [
+        "regular",
+        "relaxed",
+        "custom"
+      ],
+      "ease_rules": null,
+      "notes": ""
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from fitova_engine.registry import load_registry
+from fitova_engine.registry.templates import load_templates
 
 from ..auth import Principal, current_principal, get_db, load_scan_for
 from ..db.models import (
@@ -16,6 +17,7 @@ from ..db.models import (
     QualityResult, ScanSession, VideoAsset,
 )
 from ..processing import STAGES, run_quality
+from ..retention import purge_expired_videos
 from ..uploads import store_upload
 
 router = APIRouter(prefix="/api/v1")
@@ -36,6 +38,8 @@ class ConsentIn(BaseModel):
 
 class ScanCreate(BaseModel):
     capture_method: Literal["self_rotation", "assisted_multi_angle"]
+    upper_body_profile: Literal["chest", "bust", "both"] = "both"
+    headwear_worn: bool = False
     tailor_id: str | None = None
     consent: ConsentIn
 
@@ -44,6 +48,8 @@ class ScanOut(BaseModel):
     id: str
     status: str
     capture_method: str
+    upper_body_profile: str
+    headwear_worn: bool
     quality_status: str | None
     is_demonstration: bool
 
@@ -67,7 +73,8 @@ class CorrectionIn(BaseModel):
 
 
 def _out(s: ScanSession) -> ScanOut:
-    return ScanOut(id=s.id, status=s.status, capture_method=s.capture_method, quality_status=s.quality_status,
+    return ScanOut(id=s.id, status=s.status, capture_method=s.capture_method,
+                   upper_body_profile=s.upper_body_profile, headwear_worn=s.headwear_worn, quality_status=s.quality_status,
                    is_demonstration=s.is_demonstration)
 
 
@@ -88,7 +95,8 @@ def create_scan(body: ScanCreate, request: Request, p: Principal = Depends(curre
         if prior:
             return _out(db.get(ScanSession, prior.resource_id))
     scan = ScanSession(tenant_id=p.tenant_id, customer_id=p.user_id, tailor_id=body.tailor_id,
-                       capture_method=body.capture_method)
+                       capture_method=body.capture_method, upper_body_profile=body.upper_body_profile,
+                       headwear_worn=body.headwear_worn)
     db.add(scan)
     db.flush()
     db.add(ConsentRecord(scan_id=scan.id, user_id=p.user_id, consent_version=c.consent_version,
@@ -148,11 +156,12 @@ def calibrate(scan_id: str, body: CalibrateIn, p: Principal = Depends(current_pr
 
 @router.post("/scans/{scan_id}/process")
 def process(scan_id: str, request: Request, p: Principal = Depends(current_principal), db: Session = Depends(get_db)):
+    s = request.app.state.settings
+    purge_expired_videos(db, s.storage_dir)
     scan = load_scan_for(db, p, scan_id, write=True)
     live = [v for v in scan.videos if v.deleted_at is None]
     if not live:
-        raise HTTPException(409, "no video uploaded")
-    s = request.app.state.settings
+        raise HTTPException(409, "no video uploaded (or it has passed its retention period)")
     path = Path(s.storage_dir) / live[-1].storage_key
     try:
         q = run_quality(path, bool(scan.calibrations), scan.capture_method == "self_rotation", s.enable_pose)
@@ -237,6 +246,32 @@ def delete_scan(scan_id: str, request: Request, p: Principal = Depends(current_p
     audit(db, p, "scan.delete", "scan", scan.id)
     db.delete(scan)
     db.commit()
+
+
+CONSENT_SUMMARY = [
+    "FITOVA uses your video only to check scan quality and estimate body measurements for tailoring.",
+    "Your measurements are shared only with the tailor you choose. You can delete your scan at any time.",
+    "Raw video is deleted automatically within {hours} hours of upload.",
+    "Your scan is never used to train AI models unless you separately opt in.",
+    "No facial recognition, identity inference or body scoring is performed.",
+]
+
+
+@router.get("/consent/current")
+def consent_current(request: Request):
+    s = request.app.state.settings
+    return {"consent_version": s.consent_version, "purposes": ["measurement", "share_with_tailor"],
+            "summary": [x.format(hours=s.raw_video_retention_hours) for x in CONSENT_SUMMARY],
+            "raw_video_retention_hours": s.raw_video_retention_hours}
+
+
+@router.get("/garment-templates")
+def garment_templates(upper_body_profile: Literal["chest", "bust", "both"] = "both"):
+    ts = load_templates()
+    return {"templates_version": ts.templates_version, "status": ts.status, "principle": ts.principle,
+            "templates": [t.model_dump() | {"required": t.required(upper_body_profile),
+                                            "needs_manual_verification": t.needs_manual_verification(upper_body_profile)}
+                          for t in ts.templates]}
 
 
 @router.get("/registry/measurements")

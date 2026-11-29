@@ -34,9 +34,12 @@ data is unblinded.
 
 Consenting adults (18+), recruited to cover: height (≤ 155, 155–170, 170–185, > 185 cm), BMI categories including
 ≥ 35, body shapes, Fitzpatrick skin types I–VI (balanced, at least 15% per pair of types), age groups (18–29, 30–44, 45–59, 60+),
-sex, and in P2, sites in at least two target regions (e.g. Nigeria and Malaysia or GCC). Exclusions: pregnancy (a
+sex (**at least 40% women and at least 40% men in every phase**, with error reported separately by sex for every
+definition), and in P2, sites in at least two target regions (e.g. Nigeria and Malaysia or GCC). Exclusions: pregnancy (a
 separate study), conditions preventing unassisted standing for 60 s, or unwillingness to wear close-fitting clothing.
-Ethics approval, written informed consent, the right to withdraw, compensation, and data handling per
+Participants can choose a **measurer of the same gender**, so the team must include trained women and men
+measurers at every site. Headwear (hijab or headscarf) is a recorded capture condition, as is the bra worn (type
+only) for bust-based measurements. Ethics approval, written informed consent, the right to withdraw, compensation, and data handling per
 `SECURITY_AND_PRIVACY.md`. Scans collected under this protocol may be used for model development **only** where the
 participant gave separate, explicit consent for that.
 

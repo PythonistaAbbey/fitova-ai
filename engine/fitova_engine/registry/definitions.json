@@ -1,5 +1,5 @@
 {
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "status": "draft: definitions paraphrased, not yet verified against a licensed copy of ISO 8559-1:2017",
   "definitions": [
     {
@@ -21,7 +21,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Hair volume biases silhouette-based vertex detection upward; compress hair or verify.",
       "id": "stature",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -42,7 +43,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Hair, collars and jewellery occlude. Often needs manual confirmation.",
       "id": "neck_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -63,7 +65,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Non-planar in reality; the plane approximation is documented as a limitation.",
       "id": "neck_base_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -84,7 +87,8 @@
       "provisional_target_mae_cm": 0.5,
       "notes": "Acromion location is not directly observable through clothing; estimated from silhouette curvature + pose model.",
       "id": "shoulder_width",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -105,7 +109,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_length_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -126,7 +131,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_length_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -147,7 +153,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Angle below horizontal of the side-neck-point to shoulder-point line, frontal plane.",
       "id": "shoulder_slope_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -168,7 +175,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Angle below horizontal of the side-neck-point to shoulder-point line, frontal plane.",
       "id": "shoulder_slope_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -189,7 +197,11 @@
       "provisional_target_mae_cm": null,
       "notes": "Arms must be clear of torso; tape passes just under the armpits.",
       "id": "upper_chest_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "high bust",
+        "high chest"
+      ]
     },
     {
       "version": 1,
@@ -208,9 +220,12 @@
       "path": null,
       "iso_8559_1_term": "chest girth",
       "provisional_target_mae_cm": 1.5,
-      "notes": "For bust use bust_circ. Tape bridges concavities, hence convex-hull perimeter of the section.",
+      "notes": "Available to every customer. For bust-based fitting use bust_circ (both can be taken). Tape bridges concavities, hence convex-hull perimeter of the section.",
       "id": "chest_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "chest girth"
+      ]
     },
     {
       "version": 1,
@@ -231,7 +246,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "chest_width",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -252,7 +268,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "across_back_width",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -273,7 +290,10 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "back_length",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "nape to waist"
+      ]
     },
     {
       "version": 1,
@@ -294,7 +314,10 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "front_torso_length",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "front waist length"
+      ]
     },
     {
       "version": 1,
@@ -315,7 +338,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Axilla is occluded in a standing scan; tape measurement required.",
       "id": "armhole_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -336,7 +360,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Axilla is occluded in a standing scan; tape measurement required.",
       "id": "armhole_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -357,7 +382,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "arm_length_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -378,7 +404,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "arm_length_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -399,7 +426,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_elbow_length_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -420,7 +448,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_elbow_length_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -441,7 +470,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "elbow_wrist_length_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -462,7 +492,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "elbow_wrist_length_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -483,7 +514,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "upper_arm_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -504,7 +536,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "upper_arm_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -525,7 +558,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "elbow_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -546,7 +580,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "elbow_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -567,7 +602,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "forearm_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -588,7 +624,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "forearm_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -609,7 +646,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Small girth: 1 cm error is ~6% relative. Watches/cuffs occlude.",
       "id": "wrist_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -630,7 +668,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Small girth: 1 cm error is ~6% relative. Watches/cuffs occlude.",
       "id": "wrist_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -651,7 +690,8 @@
       "provisional_target_mae_cm": 0.7,
       "notes": "Tailoring conventions differ (shoulder point vs cervicale start); template selects the variant.",
       "id": "sleeve_length_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -672,7 +712,8 @@
       "provisional_target_mae_cm": 0.7,
       "notes": "Tailoring conventions differ (shoulder point vs cervicale start); template selects the variant.",
       "id": "sleeve_length_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -693,7 +734,10 @@
       "provisional_target_mae_cm": 1.5,
       "notes": "Level = minimum torso girth between lowest rib and iliac crest; if no minimum exists, midpoint.",
       "id": "natural_waist_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "waist"
+      ]
     },
     {
       "version": 1,
@@ -714,7 +758,8 @@
       "provisional_target_mae_cm": null,
       "notes": "A wearing preference, not an anatomical landmark. Customer indicates level; tape or reported value.",
       "id": "trouser_waist_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -735,7 +780,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "abdominal_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -756,7 +802,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "high_hip_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -777,7 +824,10 @@
       "provisional_target_mae_cm": 1.5,
       "notes": "Level = maximum horizontal girth between waist and crotch.",
       "id": "full_hip_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "hips"
+      ]
     },
     {
       "version": 1,
@@ -798,7 +848,10 @@
       "provisional_target_mae_cm": null,
       "notes": "Level = maximum posterior buttock prominence. Often coincides with full hip.",
       "id": "seat_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "seat"
+      ]
     },
     {
       "version": 1,
@@ -819,7 +872,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "waist_to_hip_length",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -840,7 +894,8 @@
       "provisional_target_mae_cm": 1.0,
       "notes": "",
       "id": "torso_length",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -861,7 +916,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "upper_thigh_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -882,7 +938,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "upper_thigh_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -903,7 +960,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "mid_thigh_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -924,7 +982,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "mid_thigh_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -945,7 +1004,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "knee_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -966,7 +1026,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "knee_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -987,7 +1048,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "calf_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1008,7 +1070,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "calf_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1029,7 +1092,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Socks and trouser hems occlude.",
       "id": "ankle_circ_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1050,7 +1114,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Socks and trouser hems occlude.",
       "id": "ankle_circ_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1071,7 +1136,10 @@
       "provisional_target_mae_cm": 1.0,
       "notes": "Crotch point is estimated from the leg-gap silhouette; loose trousers make it unreliable.",
       "id": "inseam",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "inside leg"
+      ]
     },
     {
       "version": 1,
@@ -1092,7 +1160,10 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "outseam",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "side seam length"
+      ]
     },
     {
       "version": 1,
@@ -1113,7 +1184,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Passes through the occluded crotch region.",
       "id": "front_rise",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1134,7 +1206,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Passes through the occluded crotch region.",
       "id": "back_rise",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1155,7 +1228,8 @@
       "provisional_target_mae_cm": null,
       "notes": "Requires seated posture.",
       "id": "crotch_depth",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1176,7 +1250,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "waist_to_knee",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
@@ -1197,12 +1272,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "waist_to_floor",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Bust circumference",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "circumference",
       "unit": "cm",
       "method": "tape_circumference_plane_section",
@@ -1216,14 +1292,17 @@
       "path": null,
       "iso_8559_1_term": "bust girth",
       "provisional_target_mae_cm": 1.5,
-      "notes": "Strongly bra-dependent; record the bra worn. Clothing bridging between breasts inflates nothing for a tape (tape also bridges).",
+      "notes": "Available to every customer who wants bust-based fitting. Strongly bra-dependent: record the bra worn (or none). The tape bridges between the bust points, as does the convex-hull method.",
       "id": "bust_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": [
+        "full bust"
+      ]
     },
     {
       "version": 1,
       "name": "Underbust circumference",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "circumference",
       "unit": "cm",
       "method": "tape_circumference_plane_section",
@@ -1239,12 +1318,13 @@
       "provisional_target_mae_cm": null,
       "notes": "Fold is hidden under clothing; frequently needs manual confirmation.",
       "id": "underbust_circ",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Bust-point distance",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "linear",
       "unit": "cm",
       "method": "euclidean_landmark_distance",
@@ -1260,12 +1340,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "bust_point_distance",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-bust length (left)",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "surface_length",
       "unit": "cm",
       "method": "surface_path_length",
@@ -1281,12 +1362,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_bust_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-bust length (right)",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "surface_length",
       "unit": "cm",
       "method": "surface_path_length",
@@ -1302,12 +1384,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_bust_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-waist length (front, over bust) (left)",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "surface_length",
       "unit": "cm",
       "method": "surface_path_length",
@@ -1323,12 +1406,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_waist_left",
-      "side": "left"
+      "side": "left",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-waist length (front, over bust) (right)",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "surface_length",
       "unit": "cm",
       "method": "surface_path_length",
@@ -1344,12 +1428,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_waist_right",
-      "side": "right"
+      "side": "right",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-knee length",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "linear",
       "unit": "cm",
       "method": "vertical_height_difference",
@@ -1365,12 +1450,13 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_knee",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     },
     {
       "version": 1,
       "name": "Shoulder-to-floor length",
-      "category": "dressmaking",
+      "category": "bust_and_bodice",
       "kind": "linear",
       "unit": "cm",
       "method": "vertical_height_difference",
@@ -1386,7 +1472,8 @@
       "provisional_target_mae_cm": null,
       "notes": "",
       "id": "shoulder_to_floor",
-      "side": "none"
+      "side": "none",
+      "aliases": []
     }
   ]
 }

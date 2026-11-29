@@ -13,6 +13,8 @@ class Settings:
     max_upload_bytes: int
     raw_video_retention_hours: int
     enable_pose: bool
+    cors_origins: tuple[str, ...] = ()
+    dev_seed: bool = False
     consent_version: str = "consent-2026-11-v0-draft"
 
     @property
@@ -28,4 +30,6 @@ def load_settings() -> Settings:
         max_upload_bytes=int(os.environ.get("FITOVA_MAX_UPLOAD_BYTES", str(200 * 1024 * 1024))),
         raw_video_retention_hours=int(os.environ.get("FITOVA_RAW_VIDEO_RETENTION_HOURS", "72")),
         enable_pose=os.environ.get("FITOVA_ENABLE_POSE", "0") == "1",
+        cors_origins=tuple(o for o in os.environ.get("FITOVA_CORS_ORIGINS", "http://localhost:3000").split(",") if o),
+        dev_seed=os.environ.get("FITOVA_DEV_SEED", "0") == "1",
     )

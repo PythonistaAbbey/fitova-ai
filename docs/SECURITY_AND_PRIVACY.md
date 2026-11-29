@@ -27,8 +27,8 @@ anyone, but they can reveal health-related information, and some laws classify b
 5. **Raw video retention**: deleted automatically after processing, default 72 h (configurable, disclosed in the
    privacy notice). A `delete_after` timestamp is stored per asset (implemented); the scheduled purge job lands in M3.
 6. **On-device first**: the live assistant runs pose detection in the browser. Video leaves the device only on submit.
-7. **No** facial recognition, identity inference, attractiveness scoring, body-shape labelling, ethnicity or health
-   inference. Faces may be blurred in stored derivatives (M3), and the 3D viewer uses neutral avatars without facial
+7. **No** facial recognition, identity inference, attractiveness scoring, body-shape labelling, sex/gender, ethnicity or
+   health inference. The bust- or chest-based measurement profile is the customer's own choice. Faces may be blurred in stored derivatives (M3), and the 3D viewer uses neutral avatars without facial
    or intimate detail.
 8. **Minimisation**: no clothing removal required; no intimate images accepted; capture instructions say so.
 9. **Adults only** at launch.

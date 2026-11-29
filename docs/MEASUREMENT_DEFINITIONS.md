@@ -1,7 +1,7 @@
 # FITOVA AI: Measurement Definitions
 
 > Generated from `engine/fitova_engine/registry/definitions.json` by `scripts/gen_definitions_doc.py`.
-> Do not edit by hand. Registry version **0.1.0**. Status: *draft: definitions paraphrased, not yet verified against a licensed copy of ISO 8559-1:2017*.
+> Do not edit by hand. Registry version **0.2.0**. Status: *draft: definitions paraphrased, not yet verified against a licensed copy of ISO 8559-1:2017*.
 
 ## How to read this
 
@@ -24,6 +24,10 @@
   checked against a licensed copy of the standard** before the registry leaves draft status. Standard text is
   copyrighted and is not reproduced here.
 * **Target MAE**: provisional R&D goal from the master brief §21. Not demonstrated performance.
+* **Inclusive by design**: every definition is available to every customer, whatever their gender. Bust-based and
+  chest-based upper-body measurements are both offered, and the customer (or their tailor) chooses which to take.
+  FITOVA never infers sex or gender from images. Garment templates select measurements by garment, not by gender
+  (`engine/fitova_engine/registry/garment_templates.json`).
 
 ## Standard capture postures
 
@@ -52,12 +56,12 @@
 | `shoulder_length_right@v1` | Shoulder length (right) | surface_length / `surface_path_length` | side_neck_point_right → shoulder_point_right | along the shoulder ridge | standard_rotation_a_pose | tier 2 specialized | shoulder length |  |  |
 | `shoulder_slope_left@v1` | Shoulder slope (left) | angle / `angle_between_vectors` | side_neck_point_left → shoulder_point_left |  | standard_rotation_a_pose | tier 2 specialized |  |  | Angle below horizontal of the side-neck-point to shoulder-point line, frontal plane. |
 | `shoulder_slope_right@v1` | Shoulder slope (right) | angle / `angle_between_vectors` | side_neck_point_right → shoulder_point_right |  | standard_rotation_a_pose | tier 2 specialized |  |  | Angle below horizontal of the side-neck-point to shoulder-point line, frontal plane. |
-| `upper_chest_circ@v1` | Upper chest circumference | circumference / `tape_circumference_plane_section` | axilla_front_fold | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 2 specialized |  |  | Arms must be clear of torso; tape passes just under the armpits. |
-| `chest_circ@v1` | Full chest circumference | circumference / `tape_circumference_plane_section` | chest_max_or_nipple | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | chest girth | 1.5 cm | For bust use bust_circ. Tape bridges concavities, hence convex-hull perimeter of the section. |
+| `upper_chest_circ@v1` | Upper chest circumference (also: high bust, high chest) | circumference / `tape_circumference_plane_section` | axilla_front_fold | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 2 specialized |  |  | Arms must be clear of torso; tape passes just under the armpits. |
+| `chest_circ@v1` | Full chest circumference (also: chest girth) | circumference / `tape_circumference_plane_section` | chest_max_or_nipple | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | chest girth | 1.5 cm | Available to every customer. For bust-based fitting use bust_circ (both can be taken). Tape bridges concavities, hence convex-hull perimeter of the section. |
 | `chest_width@v1` | Chest width (across front) | surface_length / `surface_path_length` | front_axilla_fold_left → front_axilla_fold_right | horizontal over the front surface | standard_rotation_a_pose | tier 2 specialized | across front |  |  |
 | `across_back_width@v1` | Across-back width | surface_length / `surface_path_length` | back_axilla_fold_left → back_axilla_fold_right | horizontal over the back surface | standard_rotation_a_pose | tier 2 specialized | across back |  |  |
-| `back_length@v1` | Back length (nape to waist) | surface_length / `surface_path_length` | cervicale → waist_level_back | along the spine surface | standard_rotation_a_pose | tier 2 specialized | back waist length |  |  |
-| `front_torso_length@v1` | Front torso length | surface_length / `surface_path_length` | jugular_notch → waist_level_front | along the front midline surface | standard_rotation_a_pose | tier 2 specialized |  |  |  |
+| `back_length@v1` | Back length (nape to waist) (also: nape to waist) | surface_length / `surface_path_length` | cervicale → waist_level_back | along the spine surface | standard_rotation_a_pose | tier 2 specialized | back waist length |  |  |
+| `front_torso_length@v1` | Front torso length (also: front waist length) | surface_length / `surface_path_length` | jugular_notch → waist_level_front | along the front midline surface | standard_rotation_a_pose | tier 2 specialized |  |  |  |
 | `armhole_circ_left@v1` | Armhole circumference (left) | circumference / `manual_tape` | shoulder_point_left | oblique, around the shoulder joint through the axilla | manual_only | tier 3 manual first |  |  | Axilla is occluded in a standing scan; tape measurement required. |
 | `armhole_circ_right@v1` | Armhole circumference (right) | circumference / `manual_tape` | shoulder_point_right | oblique, around the shoulder joint through the axilla | manual_only | tier 3 manual first |  |  | Axilla is occluded in a standing scan; tape measurement required. |
 
@@ -86,12 +90,12 @@
 
 | Key | Name | Kind / method | Start → end / level | Plane / path | Capture | Feasibility | ISO 8559-1 term | Target MAE | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| `natural_waist_circ@v1` | Natural waist circumference | circumference / `tape_circumference_plane_section` | natural_waist | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | waist girth | 1.5 cm | Level = minimum torso girth between lowest rib and iliac crest; if no minimum exists, midpoint. |
+| `natural_waist_circ@v1` | Natural waist circumference (also: waist) | circumference / `tape_circumference_plane_section` | natural_waist | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | waist girth | 1.5 cm | Level = minimum torso girth between lowest rib and iliac crest; if no minimum exists, midpoint. |
 | `trouser_waist_circ@v1` | Preferred trouser waist circumference | preference / `customer_preference` |  |  | manual_only | tier 3 manual first |  |  | A wearing preference, not an anatomical landmark. Customer indicates level; tape or reported value. |
 | `abdominal_circ@v1` | Abdominal circumference | circumference / `tape_circumference_plane_section` | abdomen_max_anterior | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | abdominal girth |  |  |
 | `high_hip_circ@v1` | High hip circumference | circumference / `tape_circumference_plane_section` | iliac_crest | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate |  |  |  |
-| `full_hip_circ@v1` | Full hip circumference | circumference / `tape_circumference_plane_section` | hip_max_girth | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | hip girth | 1.5 cm | Level = maximum horizontal girth between waist and crotch. |
-| `seat_circ@v1` | Seat circumference | circumference / `tape_circumference_plane_section` | buttock_max_posterior | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate |  |  | Level = maximum posterior buttock prominence. Often coincides with full hip. |
+| `full_hip_circ@v1` | Full hip circumference (also: hips) | circumference / `tape_circumference_plane_section` | hip_max_girth | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | hip girth | 1.5 cm | Level = maximum horizontal girth between waist and crotch. |
+| `seat_circ@v1` | Seat circumference (also: seat) | circumference / `tape_circumference_plane_section` | buttock_max_posterior | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate |  |  | Level = maximum posterior buttock prominence. Often coincides with full hip. |
 | `waist_to_hip_length@v1` | Waist-to-hip length | linear / `vertical_height_difference` | natural_waist → hip_max_girth |  | standard_rotation_a_pose | tier 1 candidate |  |  |  |
 | `torso_length@v1` | Torso length (cervicale to crotch, vertical) | linear / `vertical_height_difference` | cervicale → crotch_point |  | standard_rotation_a_pose | tier 2 specialized |  | 1.0 cm |  |
 
@@ -109,19 +113,19 @@
 | `calf_circ_right@v1` | Calf circumference (right) | circumference / `tape_circumference_plane_section` | calf_max_right | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | calf girth |  |  |
 | `ankle_circ_left@v1` | Ankle circumference (left) | circumference / `tape_circumference_plane_section` | ankle_min_left | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 2 specialized | ankle girth |  | Socks and trouser hems occlude. |
 | `ankle_circ_right@v1` | Ankle circumference (right) | circumference / `tape_circumference_plane_section` | ankle_min_right | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 2 specialized | ankle girth |  | Socks and trouser hems occlude. |
-| `inseam@v1` | Inseam (crotch to floor) | linear / `vertical_height_difference` | crotch_point → floor_contact |  | standard_rotation_a_pose | tier 1 candidate | inside leg length | 1.0 cm | Crotch point is estimated from the leg-gap silhouette; loose trousers make it unreliable. |
-| `outseam@v1` | Outseam (waist to floor at side) | surface_length / `surface_path_length` | natural_waist_side_right → floor_contact | down the lateral surface over the hip | standard_rotation_a_pose | tier 1 candidate |  |  |  |
+| `inseam@v1` | Inseam (crotch to floor) (also: inside leg) | linear / `vertical_height_difference` | crotch_point → floor_contact |  | standard_rotation_a_pose | tier 1 candidate | inside leg length | 1.0 cm | Crotch point is estimated from the leg-gap silhouette; loose trousers make it unreliable. |
+| `outseam@v1` | Outseam (waist to floor at side) (also: side seam length) | surface_length / `surface_path_length` | natural_waist_side_right → floor_contact | down the lateral surface over the hip | standard_rotation_a_pose | tier 1 candidate |  |  |  |
 | `front_rise@v1` | Front rise | surface_length / `manual_tape` | natural_waist_front → crotch_point |  | manual_only | tier 3 manual first |  |  | Passes through the occluded crotch region. |
 | `back_rise@v1` | Back rise | surface_length / `manual_tape` | natural_waist_back → crotch_point |  | manual_only | tier 3 manual first |  |  | Passes through the occluded crotch region. |
 | `crotch_depth@v1` | Crotch depth (body rise, seated) | linear / `manual_tape` | natural_waist_side_right → seat_surface |  | seated_pose | tier 3 manual first | body rise |  | Requires seated posture. |
 | `waist_to_knee@v1` | Waist-to-knee length | linear / `vertical_height_difference` | natural_waist_side_right → knee_mid_patella_right |  | standard_rotation_a_pose | tier 1 candidate |  |  |  |
 | `waist_to_floor@v1` | Waist-to-floor length | linear / `vertical_height_difference` | natural_waist_side_right → floor_contact |  | standard_rotation_a_pose | tier 1 candidate | waist height |  |  |
 
-### Dressmaking
+### Bust And Bodice
 
 | Key | Name | Kind / method | Start → end / level | Plane / path | Capture | Feasibility | ISO 8559-1 term | Target MAE | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| `bust_circ@v1` | Bust circumference | circumference / `tape_circumference_plane_section` | bust_point | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | bust girth | 1.5 cm | Strongly bra-dependent; record the bra worn. Clothing bridging between breasts inflates nothing for a tape (tape also bridges). |
+| `bust_circ@v1` | Bust circumference (also: full bust) | circumference / `tape_circumference_plane_section` | bust_point | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 1 candidate | bust girth | 1.5 cm | Available to every customer who wants bust-based fitting. Strongly bra-dependent: record the bra worn (or none). The tape bridges between the bust points, as does the convex-hull method. |
 | `underbust_circ@v1` | Underbust circumference | circumference / `tape_circumference_plane_section` | inframammary_fold | horizontal (perpendicular to the standing body's vertical axis) | standard_rotation_a_pose | tier 2 specialized | underbust girth |  | Fold is hidden under clothing; frequently needs manual confirmation. |
 | `bust_point_distance@v1` | Bust-point distance | linear / `euclidean_landmark_distance` | bust_point_left → bust_point_right |  | standard_rotation_a_pose | tier 2 specialized | bust point to bust point |  |  |
 | `shoulder_to_bust_left@v1` | Shoulder-to-bust length (left) | surface_length / `surface_path_length` | side_neck_point_left → bust_point_left |  | standard_rotation_a_pose | tier 2 specialized |  |  |  |

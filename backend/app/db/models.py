@@ -44,6 +44,9 @@ class ScanSession(Base):
     customer_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
     tailor_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     capture_method: Mapped[str] = mapped_column(String(32))  # self_rotation | assisted_multi_angle
+    # Customer's choice of upper-body girth set; never inferred from images, never tied to gender.
+    upper_body_profile: Mapped[str] = mapped_column(String(8), default="both")  # chest | bust | both
+    headwear_worn: Mapped[bool] = mapped_column(Boolean, default=False)  # e.g. hijab/headscarf: affects neck + vertex
     status: Mapped[str] = mapped_column(String(32), default="created")
     quality_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
     engine_version: Mapped[str | None] = mapped_column(String(32), nullable=True)

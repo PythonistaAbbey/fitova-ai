@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #0A1423;
+  --color-navy-800: #111D30;
+  --color-navy-700: #1A2840;
+  --color-mint: #64E6CE;
+  --color-mint-ink: #0F766E;
+  --color-gold: #D4AF37;
+  --color-gold-ink: #8A6D12;
+  --color-pearl: #F8FAFC;
+  --color-danger: #B42318;
+  --color-danger-soft: #F59E9E;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --radius-panel: 20px;
+  --radius-button: 14px;
+  --ease-fitova: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-pearl text-navy antialiased dark:bg-navy dark:text-pearl;
+  font-family: var(--font-sans);
+}
+
+@utility glass {
+  @apply rounded-[20px] border border-navy/10 bg-pearl/70 backdrop-blur-xl dark:border-mint/20 dark:bg-navy/55;
+  @media (prefers-reduced-transparency: reduce) {
+    @apply bg-pearl backdrop-blur-none dark:bg-navy;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-[14px] px-5 py-3 text-base font-semibold
+    transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+    focus-visible:ring-mint-ink dark:focus-visible:ring-mint disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-navy text-pearl hover:bg-navy-700 dark:bg-mint dark:text-navy dark:hover:brightness-110;
+}
+@utility btn-secondary {
+  @apply btn border border-navy/20 hover:bg-navy/5 dark:border-pearl/25 dark:hover:bg-pearl/10;
+}
+@utility field {
+  @apply w-full rounded-lg border border-navy/20 bg-white px-3 py-2.5 text-navy focus:border-mint-ink focus:outline-none
+    focus:ring-2 focus:ring-mint-ink/30 dark:border-pearl/20 dark:bg-navy-800 dark:text-pearl dark:focus:border-mint;
+}
+@utility accent {
+  @apply text-mint-ink dark:text-mint;
+}
+@utility premium {
+  @apply text-gold-ink dark:text-gold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

@@ -30,11 +30,23 @@ criteria, unit, integration and E2E tests, documented decisions and limitations,
   8 tests.
 - Brand: FITOVA AI logo and icon (SVG), design system.
 
+## Done in checkpoint 2 (2026-11-29)
+
+- `frontend/`: Next.js 16 PWA with the FITOVA design system. Homepage, How it works, Privacy, and a scan wizard:
+  consent → preparation (inclusive guidance, bust- or chest-based profile, headwear flag, capture method) →
+  calibration (height in cm or ft/in, verified flag, printable sheet marked as in testing) → guided capture
+  (MediaPipe running on-device, live coded guidance matching the server, 8-sector rotation ring, optional voice
+  guidance, auto-stop when coverage is complete) → upload → server quality result → deletion.
+- Backend: consent endpoint, CORS, dev seed (development only), automatic raw-video purge after the retention
+  period, upper-body profile and headwear on scans, garment-templates endpoint, robust decoding of browser-recorded WebM.
+- Engine: gender-neutral registry v0.2.0 (aliases, neutral categories) and 27 draft garment templates chosen by
+  garment, not gender.
+- Tests: 60 Python, 13 frontend unit, 2 end-to-end in real Chrome with a fake camera.
+
 ## Next checkpoint
 
-1. `frontend/`: Next.js PWA with the FITOVA design system. Homepage, how-it-works, consent, guided capture with
-   on-device MediaPipe overlays, upload, scan processing and quality result pages.
-2. Background worker queue (Redis) and a scheduled raw-video purge.
+1. Real-person capture trials (consented adults, women and men) to tune the quality thresholds (experiments E1, E2, E4).
+2. Background worker queue (Redis) so processing doesn't block the API.
 3. Stage 4 Method A prototype: silhouette widths per height level across yaw → Cauchy circumferences, tested on
    synthetic renders of known shapes and then a mannequin.
 

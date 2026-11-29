@@ -132,3 +132,44 @@ def test_registry_and_openapi(ctx):
     assert len(client.get("/api/v1/registry/measurements").json()["definitions"]) == 66
     paths = client.get("/openapi.json").json()["paths"]
     assert "/api/v1/scans/{scan_id}/measurements" in paths
+
+
+def test_consent_endpoint_and_cors(ctx):
+    client, _, _ = ctx
+    c = client.get("/api/v1/consent/current").json()
+    assert c["consent_version"] == CONSENT["consent_version"] and any("72 hours" in x for x in c["summary"])
+
+
+def test_expired_raw_video_is_purged(ctx):
+    from datetime import datetime, timedelta, timezone
+
+    from app.db.models import VideoAsset
+    from app.retention import purge_expired_videos
+
+    client, app, tmp = ctx
+    sid = create(client).json()["id"]
+    client.post(f"/api/v1/scans/{sid}/upload", headers=H("cust"),
+                files={"file": ("clip.mp4", make_video(tmp / "c.mp4"), "video/mp4")})
+    db = app.state.sessionmaker()
+    assert purge_expired_videos(db, tmp / "store") == 0
+    assert purge_expired_videos(db, tmp / "store", now=datetime.now(timezone.utc) + timedelta(hours=73)) == 1
+    assert db.query(VideoAsset).filter_by(scan_id=sid).one().deleted_at is not None
+    db.close()
+    assert not any((tmp / "store").iterdir())
+    assert client.post(f"/api/v1/scans/{sid}/process", headers=H("cust")).status_code == 409
+
+
+def test_dev_seed_refused_in_production(tmp_path):
+    with pytest.raises(RuntimeError):
+        create_app(Settings(env="production", database_url=f"sqlite:///{tmp_path}/p.db", storage_dir=tmp_path,
+                            max_upload_bytes=1, raw_video_retention_hours=1, enable_pose=False, dev_seed=True))
+
+
+def test_upper_body_profile_and_templates(ctx):
+    client, _, _ = ctx
+    r = create(client, upper_body_profile="bust", headwear_worn=True).json()
+    assert r["upper_body_profile"] == "bust" and r["headwear_worn"] is True
+    assert create(client, upper_body_profile="female").status_code == 422
+    ts = client.get("/api/v1/garment-templates?upper_body_profile=bust").json()["templates"]
+    shirt = next(t for t in ts if t["id"] == "shirt")
+    assert "bust_circ" in shirt["required"] and "chest_circ" not in shirt["required"]

@@ -36,11 +36,31 @@ Each product is a bounded module (see `ARCHITECTURE.md` §3); they share identit
 | Account | Core jobs |
 |---|---|
 | **Customer** | Profile; capture/upload scan; review measurements; choose tailor; receive requests; choose garment styles; approve sharing; manage and delete data |
-| **Tailor** | Professional profile; invite customers by secure link; receive reports; review 3D model; request specific measurements; confirm/correct AI values; configure allowances; manage orders and customer records |
+| **Tailor** (women and men, independent or in a business) | Professional profile; invite customers by secure link; receive reports; review 3D model; request specific measurements; confirm/correct AI values; configure allowances; manage orders and customer records |
 | **Fashion business** | Manage tailors and staff permissions; customer database; standard garment templates; order progress; export |
 | **Administrator** (Pristine Build) | Accounts and subscriptions; processing infrastructure; model versions; security monitoring; anonymised operational analytics only |
 
 Initial launch is restricted to consenting adults (18+).
+
+## 4a. Inclusive by design (women and men, as tailors and as customers)
+
+FITOVA must work equally well for women and men, both as tailors and as customers.
+
+- **No gender field is needed to get measured.** Measurement sets come from the **garment template** and the customer's
+  **upper-body profile**: bust-based, chest-based, or both. The customer chooses, never the system.
+- **FITOVA never infers sex or gender from images**, in line with the no-body-classification rule.
+- **The measurement registry is neutral.** Every definition is available to everyone, and categories use anatomical
+  names ("bust and bodice", not "womenswear").
+- **Garment templates span womenswear, menswear and unisex traditions** (abaya, iro and buba, dresses, skirts, agbada,
+  thobe, suits and more) without gating them by gender.
+- **Capture guidance respects modesty:** fully clothed, hijab or headscarf welcome (flagged so neck and height
+  measurements get tailor confirmation), solo capture with no helper needed, or a helper of the customer's choosing.
+- **Tailor personas include women and men.** Business accounts can route customers to a tailor of their preferred
+  gender where that matters culturally (M6, Fitova Connect).
+- **Validation** recruits balanced numbers of women and men, and reports error separately for each (see
+  `VALIDATION_PROTOCOL.md` §3).
+- **3D avatars** are neutral and non-photorealistic. The viewer shows the customer's own fitted shape, never a default
+  male or female template presented as the customer.
 
 ## 5. Key user journeys
 

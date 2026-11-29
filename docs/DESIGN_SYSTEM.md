@@ -21,6 +21,14 @@ always visible, and decoration never competes with data.
   `status.fitovaai.com`. Email: `hello@`, `support@`, `privacy@`, `security@fitovaai.com`.
 - Trademark clearance is still in progress. Treat the brand as provisional until cleared.
 
+## Inclusive design
+
+- Copy is gender-neutral ("your tailor", "clients"). Never assume the tailor's or the customer's gender.
+- Imagery and illustrations show women and men in equal measure, as tailors and as clients, across skin tones,
+  ages, body sizes and dress traditions (including hijab, gele and agbada). Illustrations are preferred to photos.
+- Avatars in the 3D viewer are neutral and non-photorealistic, with no default "male" or "female" body template.
+- Measurement labels use anatomical terms with common aliases (e.g. "Upper chest (high bust)").
+
 ## Colour
 
 | Token | Hex | Use |

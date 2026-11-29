@@ -8,6 +8,7 @@ dependencies = [
   "sqlalchemy>=2.0",
   "pydantic>=2.5",
   "python-multipart>=0.0.9",
+  "uvicorn>=0.30",
   "fitova-engine",
 ]
 

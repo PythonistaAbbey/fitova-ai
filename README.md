@@ -5,7 +5,7 @@
 **Perfect Fit. Anywhere.** AI-powered remote body measurement and digital tailoring, by **Pristine Build**.
 [fitovaai.com](https://fitovaai.com) (domain chosen; registration pending)
 
-A customer records a short guided video on their phone, fully clothed. A tailor anywhere in the world receives
+A customer of any gender records a short guided video on their phone, fully clothed (headscarf welcome). A tailor anywhere in the world receives
 measurements where every value states its anatomical definition, method, calibration, and whether it is validated,
 needs review, or must be measured by hand.
 
@@ -19,6 +19,7 @@ needs review, or must be measured by hand.
 |---|---|
 | `engine/` | `fitova_engine` Python package: registry, calibration, quality, pose, geometry, validation statistics |
 | `backend/` | FastAPI service: scans, consent, upload, calibration evidence, quality processing, measurements API |
+| `frontend/` | Next.js PWA: homepage, how it works, scan wizard with on-device MediaPipe guidance |
 | `brand/` | Logo, icon, design tokens, printable ChArUco calibration sheet |
 | `docs/` | [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [AI feasibility](docs/AI_FEASIBILITY.md) · [Measurement definitions](docs/MEASUREMENT_DEFINITIONS.md) · [Validation protocol](docs/VALIDATION_PROTOCOL.md) · [Model licensing](docs/MODEL_LICENSING.md) · [Security & privacy](docs/SECURITY_AND_PRIVACY.md) · [Roadmap](docs/ROADMAP.md) · [Design system](docs/DESIGN_SYSTEM.md) |
 | `scripts/` | Registry → docs generator, calibration sheet export |
@@ -28,9 +29,13 @@ needs review, or must be measured by hand.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e "engine[dev,pose]" -e "backend[dev]" mapbox-earcut
-pytest engine/tests backend/tests            # 52 tests; the MediaPipe test downloads the pose model
-cd backend && FITOVA_ENV=development uvicorn app.main:create_app --factory --reload
-# open http://localhost:8000/docs
+pytest engine/tests backend/tests            # 60 tests; the MediaPipe test downloads the pose model
+(cd backend && FITOVA_ENV=development FITOVA_DEV_SEED=1 uvicorn app.main:create_app --factory --reload)
+# API docs: http://localhost:8000/docs
+
+cd frontend && npm ci && node scripts/fetch-pose-model.mjs
+npm test && npm run build && npm start      # http://localhost:3000 (camera needs localhost or HTTPS)
+npm run e2e                                  # browser tests with a fake camera (PW_CHANNEL=chrome to use installed Chrome)
 ```
 
 With Docker: `docker compose up --build` (API on :8000, PostgreSQL, Redis, MinIO).

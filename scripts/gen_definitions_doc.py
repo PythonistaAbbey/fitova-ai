@@ -37,6 +37,10 @@ HEADER = """# FITOVA AI: Measurement Definitions
   checked against a licensed copy of the standard** before the registry leaves draft status. Standard text is
   copyrighted and is not reproduced here.
 * **Target MAE**: provisional R&D goal from the master brief §21. Not demonstrated performance.
+* **Inclusive by design**: every definition is available to every customer, whatever their gender. Bust-based and
+  chest-based upper-body measurements are both offered, and the customer (or their tailor) chooses which to take.
+  FITOVA never infers sex or gender from images. Garment templates select measurements by garment, not by gender
+  (`engine/fitova_engine/registry/garment_templates.json`).
 
 ## Standard capture postures
 
@@ -72,7 +76,7 @@ def build() -> str:
             pp = d.plane or d.path or ""
             tgt = f"{d.provisional_target_mae_cm} cm" if d.provisional_target_mae_cm else ""
             lines.append(
-                f"| `{d.key}` | {md_escape(d.name)} | {d.kind} / `{d.method}` | {md_escape(se)} | {md_escape(pp)} | "
+                f"| `{d.key}` | {md_escape(d.name)}{(' (also: ' + ', '.join(d.aliases) + ')') if d.aliases else ''} | {d.kind} / `{d.method}` | {md_escape(se)} | {md_escape(pp)} | "
                 f"{d.capture} | {d.feasibility.replace('_', ' ')} | {md_escape(d.iso_8559_1_term)} | {tgt} | {md_escape(d.notes)} |"
             )
     lines.append("\n## Landmark glossary (initial)\n")
