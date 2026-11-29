@@ -69,3 +69,45 @@ def test_t_pose_is_flagged():
         sh = p.image_xyv[IDX[f"{side}_shoulder"]]
         p.image_xyv[IDX[f"{side}_elbow"], :2] = (sh[0] + sgn * 0.12, sh[1])
     assert IssueCode.ARMS_TOO_HIGH in codes(assess_frame(m, FramePoses(1080, 1920, [p])))
+
+
+def _scene(seed=3, shape=(640, 360)):
+    rng = np.random.default_rng(seed)
+    base = cv2.resize(rng.integers(0, 255, (shape[0] // 6, shape[1] // 6), dtype=np.uint8), (shape[1], shape[0]),
+                      interpolation=cv2.INTER_NEAREST)
+    return cv2.GaussianBlur(base, (3, 3), 0)
+
+
+def test_background_registration_detects_slow_camera_drift_but_ignores_the_person():
+    from fitova_engine.quality.metrics import register_background
+    bg = _scene()
+    h, w = bg.shape
+    ref = bg.copy()
+    person = np.zeros_like(bg, bool)
+    person[150:560, 130:230] = True
+    ref[person] = 30
+    # person moves a lot, camera static -> ~0
+    cur = bg.copy()
+    moved = np.roll(person, 40, axis=1)
+    cur[moved] = 200
+    r = register_background(ref, ~person, cur, ~moved)
+    assert r is not None and r.displacement_px(h) < 1.0
+    # camera drifts 8 px right, 4 px down
+    M = np.float32([[1, 0, 8], [0, 1, 4]])
+    drift = cv2.warpAffine(bg, M, (w, h), borderMode=cv2.BORDER_REFLECT)
+    r2 = register_background(bg, None, drift, None)
+    assert r2 is not None and abs(r2.dx - 8) < 1 and abs(r2.dy - 4) < 1
+
+
+def test_registration_refuses_textureless_background():
+    from fitova_engine.quality.metrics import register_background
+    flat = np.full((640, 360), 180, np.uint8)
+    assert register_background(flat, None, flat, None) is None
+
+
+def test_capture_drift_rule():
+    r = assess_capture([], ["front", "back", "side_left", "side_right"], [], [], True, camera_drift_frac=[0.001, 0.02])
+    assert IssueCode.CAMERA_MOVED in codes(r)
+    r = assess_capture([], ["front", "back", "side_left", "side_right"], [], [], True, camera_drift_frac=[None, None, 0.0])
+    assert IssueCode.CAMERA_MOVED not in codes(r)
+    assert any(i.code == IssueCode.NOT_ASSESSED and "drift" in i.detail for i in r.issues)

@@ -32,6 +32,7 @@ THRESHOLDS = {
     "min_arm_abduction_deg": 12.0,
     "max_arm_abduction_deg": 60.0,  # protocol is an A-pose (~20-30 deg); a T-pose distorts shoulders and chest
     "max_camera_shift_px": 3.0,  # per sampled frame pair, self-rotation mode
+    "max_camera_drift_frac": 0.01,  # background displacement vs the first frame, as a fraction of frame height
     "max_scale_change": 0.06,  # relative change of body pixel height across capture (distance consistency)
 }
 
@@ -191,6 +192,7 @@ def assess_capture(
     body_pixel_heights: list[float],
     has_calibration: bool,
     self_rotation: bool = True,
+    camera_drift_frac: list[float | None] | None = None,
 ) -> QualityReport:
     """Whole-capture checks: view coverage, camera stability, distance consistency, calibration."""
     T = THRESHOLDS
@@ -201,7 +203,16 @@ def assess_capture(
         r.add(IssueCode.INSUFFICIENT_VIEWS, Severity.BLOCKING, "missing " + ", ".join(sorted(missing)))
     if usable == 0:
         r.add(IssueCode.NO_PERSON, Severity.BLOCKING, "no usable frames")
-    if self_rotation and camera_shifts_px and max(camera_shifts_px) > T["max_camera_shift_px"]:
+    if self_rotation and camera_drift_frac is not None:
+        known = [d for d in camera_drift_frac if d is not None]
+        if known and max(known) > T["max_camera_drift_frac"]:
+            if not any(i.code == IssueCode.CAMERA_MOVED for i in r.issues):
+                r.add(IssueCode.CAMERA_MOVED, Severity.BLOCKING,
+                      f"camera drifted {100 * max(known):.1f}% of frame height from its starting position")
+        if len(known) < 0.8 * len(camera_drift_frac):
+            r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "camera drift: too little background texture in some frames")
+    if (self_rotation and camera_shifts_px and max(camera_shifts_px) > T["max_camera_shift_px"]
+            and not any(i.code == IssueCode.CAMERA_MOVED for i in r.issues)):
         r.add(IssueCode.CAMERA_MOVED, Severity.BLOCKING, f"max shift {max(camera_shifts_px):.1f}px")
     if len(body_pixel_heights) >= 2:
         h = np.asarray(body_pixel_heights, float)

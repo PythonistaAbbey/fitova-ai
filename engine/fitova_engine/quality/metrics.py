@@ -64,3 +64,51 @@ def global_shift(prev: np.ndarray, cur: np.ndarray, background_mask: np.ndarray 
     win = cv2.createHanningWindow((a.shape[1], a.shape[0]), cv2.CV_32F)
     (dx, dy), _ = cv2.phaseCorrelate(a, b, win)
     return float(dx), float(dy)
+
+
+@dataclass(frozen=True)
+class Registration:
+    dx: float
+    dy: float
+    rotation_deg: float
+    scale: float
+    inliers: int
+
+    def displacement_px(self, height: int) -> float:
+        """Max displacement of the image corners/edges implied by the similarity transform."""
+        rot = abs(np.radians(self.rotation_deg)) * height / 2
+        zoom = abs(self.scale - 1.0) * height / 2
+        return float(np.hypot(self.dx, self.dy) + rot + zoom)
+
+
+_ORB = None
+
+
+def register_background(ref: np.ndarray, ref_bg: np.ndarray | None, cur: np.ndarray, cur_bg: np.ndarray | None,
+                        min_inliers: int = 15) -> Registration | None:
+    """Similarity transform of the static background between a reference frame and the current frame.
+
+    Used to detect camera movement in self-rotation capture. Comparing every frame with
+    one reference (not frame-to-frame) catches slow drift that per-pair checks miss.
+    ``*_bg`` are boolean background masks (True = not the person). Returns None when the
+    background has too little texture to decide: callers must treat that as not assessed.
+    """
+    global _ORB
+    _ORB = _ORB or cv2.ORB_create(2000)
+    g = lambda im: im if im.ndim == 2 else cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)  # noqa: E731
+    m = lambda bg: None if bg is None else bg.astype(np.uint8) * 255  # noqa: E731
+    k1, d1 = _ORB.detectAndCompute(g(ref), m(ref_bg))
+    k2, d2 = _ORB.detectAndCompute(g(cur), m(cur_bg))
+    if d1 is None or d2 is None or len(k1) < min_inliers or len(k2) < min_inliers:
+        return None
+    matches = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(d1, d2)
+    if len(matches) < min_inliers:
+        return None
+    a = np.float32([k1[x.queryIdx].pt for x in matches])
+    b = np.float32([k2[x.trainIdx].pt for x in matches])
+    M, inl = cv2.estimateAffinePartial2D(a, b, method=cv2.RANSAC, ransacReprojThreshold=2.0)
+    if M is None or inl is None or int(inl.sum()) < min_inliers:
+        return None
+    scale = float(np.hypot(M[0, 0], M[1, 0]))
+    rot = float(np.degrees(np.arctan2(M[1, 0], M[0, 0])))
+    return Registration(float(M[0, 2]), float(M[1, 2]), rot, scale, int(inl.sum()))

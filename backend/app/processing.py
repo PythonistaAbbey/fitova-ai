@@ -16,7 +16,9 @@ from fitova_engine import ENGINE_VERSION
 from fitova_engine.pipeline.pose import orientation_bin, yaw_degrees
 from fitova_engine.pipeline.video import annotate_metrics, drop_redundant, probe, sample_frames
 from fitova_engine.quality import assess_capture, assess_frame
-from fitova_engine.quality.metrics import global_shift
+import cv2
+
+from fitova_engine.quality.metrics import global_shift, register_background
 
 STAGES = {
     "1_preprocessing": "implemented",
@@ -39,7 +41,9 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
 
         detector = MediaPipePoseDetector("full")
 
-    frame_reports, bins, heights, shifts = [], [], [], []
+    frame_reports, bins, heights, shifts, drifts = [], [], [], [], []
+    ref_img = ref_bg = None
+    kernel = np.ones((25, 25), np.uint8)
     try:
         prev = None
         for f in frames:
@@ -60,12 +64,18 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
                         rows = np.where((m > 0.5).any(axis=1))[0]
                         heights.append(float(rows[-1] - rows[0]))
                 frame_reports.append(assess_frame(f.metrics, poses, frontal=frontal))
+            bg = None
+            if poses is not None and poses.people and poses.people[0].mask is not None:
+                person = cv2.dilate((poses.people[0].mask > 0.2).astype(np.uint8), kernel)
+                bg = person == 0
             if prev is not None:
-                bg = None
-                if poses is not None and poses.people and poses.people[0].mask is not None:
-                    bg = poses.people[0].mask < 0.2
                 dx, dy = global_shift(prev, f.image, bg)
                 shifts.append(float(np.hypot(dx, dy)))
+            if ref_img is None:
+                ref_img, ref_bg = f.image, bg
+            else:
+                reg = register_background(ref_img, ref_bg, f.image, bg)
+                drifts.append(None if reg is None else reg.displacement_px(f.image.shape[0]) / f.image.shape[0])
             prev = f.image
     finally:
         if detector is not None:
@@ -79,7 +89,8 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
 
         cap.add(IssueCode.NOT_ASSESSED, Severity.BLOCKING, "pose detection disabled: framing and view coverage unchecked")
     else:
-        cap = assess_capture(frame_reports, bins, shifts, heights, has_calibration, self_rotation)
+        cap = assess_capture(frame_reports, bins, shifts, heights, has_calibration, self_rotation,
+                             camera_drift_frac=drifts)
 
     issues = [{"code": i.code.value, "severity": i.severity.value, "detail": i.detail, "guidance": i.guidance}
               for i in cap.issues]
@@ -92,6 +103,11 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
         "frames_with_blocking_issues": per_frame_blocking,
         "orientation_bins": sorted(set(bins)),
         "max_camera_shift_px": max(shifts) if shifts else None,
+        "max_camera_drift_pct": round(100 * max(d for d in drifts if d is not None), 2)
+        if any(d is not None for d in drifts) else None,
+        "body_height_spread_pct": round(float(100 * (np.percentile(heights, 95) - np.percentile(heights, 5))
+                                              / np.median(heights)), 1)
+        if len(heights) >= 2 else None,
         "median_sharpness": float(np.median([f.metrics.sharpness for f in frames])) if frames else None,
         "stages": STAGES,
     }
