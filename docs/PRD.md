@@ -1,6 +1,6 @@
 # FITOVA AI: Product Requirements Document
 
-**Product:** FITOVA AI · **Tagline:** Perfect Fit. Anywhere. · **Company:** Pristine Build
+**Product:** FITOVA AI · **Tagline:** Perfect Fit. Anywhere. · **Company:** Pristine Build · **Domain:** fitovaai.com
 **Status:** Draft v0.1 (Milestone 1) · **Owner:** Product · **Last updated:** 2026-11-29
 
 ## 1. Problem

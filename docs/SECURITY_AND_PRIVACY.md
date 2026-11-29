@@ -79,7 +79,11 @@ anyone, but they can reveal health-related information, and some laws classify b
 | **Saudi PDPL / UAE PDPL** | GCC market (thobe, abaya, jubbah templates) | Consent, data localisation and transfer restrictions; registration requirements **[verify]** |
 | **Consumer protection / advertising** | All | No accuracy claims without validation evidence |
 
-## 6. Incident response
+## 6. Contacts
+
+Privacy requests: privacy@fitovaai.com. Security reports: security@fitovaai.com (a `/.well-known/security.txt` on fitovaai.com and api.fitovaai.com is planned for M8).
+
+## 7. Incident response
 
 Severity levels, an on-call rota, a 24 h internal triage target, and regulator and customer notification timelines
 (e.g. 72 h under GDPR, and as required by the PDPA and NDPA), with a post-incident review. The runbook lands in M8.

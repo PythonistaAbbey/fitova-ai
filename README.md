@@ -3,6 +3,7 @@
 # FITOVA AI
 
 **Perfect Fit. Anywhere.** AI-powered remote body measurement and digital tailoring, by **Pristine Build**.
+[fitovaai.com](https://fitovaai.com) (domain chosen; registration pending)
 
 A customer records a short guided video on their phone, fully clothed. A tailor anywhere in the world receives
 measurements where every value states its anatomical definition, method, calibration, and whether it is validated,

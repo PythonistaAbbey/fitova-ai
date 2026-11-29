@@ -166,6 +166,7 @@ authentication, MFA for privileged roles, rate limiting, and request signing for
 
 ## 8. Deployment
 
+Hostnames on `fitovaai.com`: `app.` (PWA), `api.` (API), `docs.` (OpenAPI docs). Staging uses `staging-app.` / `staging-api.`.
 Containers for API and workers, PostgreSQL, Redis, and S3-compatible storage (MinIO in dev). The frontend deploys to
 Vercel or an equivalent host. GPU workers run on a separate autoscaled pool. The environments are dev, staging and
 production, with separate credentials and buckets. CI runs on GitHub Actions (lint and tests on every push; image

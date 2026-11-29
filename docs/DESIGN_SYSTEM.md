@@ -16,7 +16,10 @@ always visible, and decoration never competes with data.
   node. It reads as tailoring (tape), body scanning (ring) and measurement (the section line a circumference is taken
   on). Clear space: the height of the F's top arm on all sides. Minimum size: 24 px icon, 120 px wordmark.
   The SVG text uses web fonts. Convert the wordmark to outlines for print and app-store assets.
-- Name clearance (trademark, domains) is being checked separately. Treat the brand as provisional until cleared.
+- **Domain:** `fitovaai.com` (primary; registration pending). Hostnames: `fitovaai.com` / `www` (marketing site),
+  `app.fitovaai.com` (customer and tailor PWA), `api.fitovaai.com` (API), `docs.fitovaai.com` (API docs),
+  `status.fitovaai.com`. Email: `hello@`, `support@`, `privacy@`, `security@fitovaai.com`.
+- Trademark clearance is still in progress. Treat the brand as provisional until cleared.
 
 ## Colour
 

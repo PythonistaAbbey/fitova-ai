@@ -14,6 +14,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="FITOVA AI API",
         version="0.1.0",
+        contact={"name": "FITOVA AI", "url": "https://fitovaai.com", "email": "support@fitovaai.com"},
+        servers=[{"url": "https://api.fitovaai.com", "description": "Production (planned)"},
+                 {"url": "http://localhost:8000", "description": "Local development"}],
         description="FITOVA AI by Pristine Build. Perfect Fit. Anywhere. Milestone 1/2 API: scan sessions, "
                     "consent, upload, calibration evidence, scan quality. Measurements are not produced until "
                     "the reconstruction engine is implemented and validated.",
