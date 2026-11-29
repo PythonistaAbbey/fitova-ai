@@ -36,7 +36,8 @@ THRESHOLDS = {
     "max_scale_change": 0.06,  # relative change of body pixel height across capture (distance consistency)
     "max_loose_lower_share": 0.6,  # share of frontal frames whose shins merge into one wide silhouette
     "min_frontal_frames_for_garment_check": 5,
-    "max_tracking_loss_share": 0.10,  # share of frames with no person or more than one person detected
+    "max_tracking_loss_share": 0.10,
+    "frequent_frame_issue_share": 0.25,  # per-frame issue seen this often is repeated as a capture-level warning  # share of frames with no person or more than one person detected
 }
 
 # Measurements that a loose lower garment (robe, abaya, jilbab, long or full skirt) hides.
@@ -201,6 +202,21 @@ def assess_frame(metrics: FrameMetrics, poses: FramePoses, frontal: bool = True)
     return r
 
 
+def sustained_drift(drifts: list[float]) -> float | None:
+    """Largest drift held for two consecutive samples.
+
+    A camera that really moved stays displaced; a single-sample spike is
+    registration noise (e.g. a turning body or its shadow not fully masked).
+    With fewer than three samples there is no basis for smoothing, so the raw
+    maximum is used (fail-closed).
+    """
+    if not drifts:
+        return None
+    if len(drifts) < 3:
+        return max(drifts)
+    return max(min(a, b) for a, b in zip(drifts, drifts[1:]))
+
+
 def assess_capture(
     frame_reports: list[QualityReport],
     orientation_bins: list[str],
@@ -221,12 +237,22 @@ def assess_capture(
         r.add(IssueCode.INSUFFICIENT_VIEWS, Severity.BLOCKING, "missing " + ", ".join(sorted(missing)))
     if usable == 0:
         r.add(IssueCode.NO_PERSON, Severity.BLOCKING, "no usable frames")
+    if frame_reports:
+        counts: dict[IssueCode, int] = {}
+        for fr in frame_reports:
+            for code in {i.code for i in fr.issues}:
+                counts[code] = counts.get(code, 0) + 1
+        for code, n in counts.items():
+            share = n / len(frame_reports)
+            if share >= T["frequent_frame_issue_share"] and code not in (IssueCode.NO_PERSON, IssueCode.MULTIPLE_PEOPLE):
+                r.add(code, Severity.WARNING, f"in {share:.0%} of frames")
     if self_rotation and camera_drift_frac is not None:
         known = [d for d in camera_drift_frac if d is not None]
-        if known and max(known) > T["max_camera_drift_frac"]:
+        drift = sustained_drift(known)
+        if drift is not None and drift > T["max_camera_drift_frac"]:
             if not any(i.code == IssueCode.CAMERA_MOVED for i in r.issues):
                 r.add(IssueCode.CAMERA_MOVED, Severity.BLOCKING,
-                      f"camera drifted {100 * max(known):.1f}% of frame height from its starting position")
+                      f"camera drifted {100 * drift:.1f}% of frame height from its starting position")
         if len(known) < 0.8 * len(camera_drift_frac):
             r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "camera drift: too little background texture in some frames")
     if (self_rotation and camera_shifts_px and max(camera_shifts_px) > T["max_camera_shift_px"]

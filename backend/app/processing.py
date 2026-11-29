@@ -18,6 +18,7 @@ from fitova_engine.pipeline.video import annotate_metrics, drop_redundant, probe
 from fitova_engine.quality import assess_capture, assess_frame, manual_required_measurements
 import cv2
 
+from fitova_engine.quality.assess import sustained_drift
 from fitova_engine.quality.metrics import global_shift, lower_silhouette, register_background
 
 STAGES = {
@@ -113,6 +114,8 @@ def run_quality(video_path: Path, has_calibration: bool, self_rotation: bool, en
         "orientation_bins": sorted(set(bins)),
         "max_camera_shift_px": max(shifts) if shifts else None,
         "max_camera_drift_pct": round(100 * max(d for d in drifts if d is not None), 2)
+        if any(d is not None for d in drifts) else None,
+        "sustained_camera_drift_pct": round(100 * sustained_drift([d for d in drifts if d is not None]), 2)
         if any(d is not None for d in drifts) else None,
         "body_height_spread_pct": round(float(100 * (np.percentile(heights, 95) - np.percentile(heights, 5))
                                               / np.median(heights)), 1)

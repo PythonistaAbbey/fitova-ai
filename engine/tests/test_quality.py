@@ -167,3 +167,22 @@ def test_tracking_instability_blocks():
     assert IssueCode.TRACKING_UNSTABLE in codes(r) and r.blocking
     ok = assess_capture([], [], [], [], True, tracking_lost=[True] + [False] * 19)
     assert IssueCode.TRACKING_UNSTABLE not in codes(ok)
+
+
+def test_single_drift_spike_is_noise_but_sustained_drift_blocks():
+    bins = ["front", "back", "side_left", "side_right"]
+    spike = assess_capture([], bins, [], [], True, camera_drift_frac=[0.003, 0.004, 0.011, 0.005, 0.004])
+    assert IssueCode.CAMERA_MOVED not in codes(spike)
+    held = assess_capture([], bins, [], [], True, camera_drift_frac=[0.003, 0.012, 0.015, 0.02, 0.004])
+    assert IssueCode.CAMERA_MOVED in codes(held)
+
+
+def test_frequent_frame_issue_is_summarised():
+    from fitova_engine.quality.assess import QualityReport, Severity
+
+    bad = QualityReport(); bad.add(IssueCode.FEET_OUT_OF_FRAME, Severity.BLOCKING)
+    good = QualityReport()
+    r = assess_capture([bad, good, good], ["front"], [], [], True)
+    w = [i for i in r.issues if i.code == IssueCode.FEET_OUT_OF_FRAME]
+    assert w and w[0].severity == Severity.WARNING and "33%" in w[0].detail
+    assert IssueCode.FEET_OUT_OF_FRAME not in codes(assess_capture([bad] + [good] * 4, ["front"], [], [], True))
