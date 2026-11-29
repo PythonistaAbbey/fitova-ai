@@ -6,6 +6,7 @@ export type CaptureMethod = "self_rotation" | "assisted_multi_angle";
 
 const checklist = [
   "Wear close-fitting, non-compressive clothing: for example leggings or fitted trousers with a fitted long-sleeve top.",
+  "Wearing an abaya, robe or long skirt? Your lengths can still be measured, but hip and leg measurements will need a tape measure.",
   "If you normally wear a bra, wear your usual everyday one (not padded or sports). Bust measurements depend on it.",
   "A close-fitting hijab or headscarf is welcome. Tuck in loose ends so your neck and shoulders are visible.",
   "Remove shoes, jackets, bags, belts and bulky accessories. Tie back long hair.",

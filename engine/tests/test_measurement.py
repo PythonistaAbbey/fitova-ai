@@ -56,3 +56,13 @@ def test_repeat_scan_comparison_flags_material_differences():
     assert out["chest_circ"]["requires_verification"] and not out["inseam"]["requires_verification"]
     out2 = compare_repeat_scans({"inseam": 80.0}, {"inseam": 80.4}, {"inseam": "linear"}, {"inseam": 0.3})
     assert out2["inseam"]["requires_verification"] and out2["inseam"]["basis"].startswith("validated")
+
+
+def test_measurement_hidden_by_clothing_is_suppressed_even_if_validated():
+    d = REG.get("calf_circ_left")
+    r = classify(d, 36.0, GOOD_CAL, "pass", "eng-0.1.0", passing_record(d), manual_required={"calf_circ"})
+    assert r.status == Status.RESCAN_OR_MANUAL and r.value is None
+    assert any("tape" in x for x in r.status_reasons)
+    s = REG.get("stature")
+    assert classify(s, 170.0, GOOD_CAL, "pass", "eng-0.1.0", passing_record(s),
+                    manual_required={"calf_circ"}).status == Status.PRODUCTION_READY

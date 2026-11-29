@@ -54,7 +54,8 @@ criteria, unit, integration and E2E tests, documented decisions and limitations,
 
 - No measurements are produced end-to-end yet (Stage 4 not implemented). The API states this explicitly.
 - Development auth only, with no malware scanning, so do not expose the API publicly.
-- Quality thresholds are provisional. Shadow and loose-clothing detection are reported as `not_assessed`.
+- Quality thresholds are provisional. Shadow and loose upper-garment detection are reported as `not_assessed`.
+- Loose lower garments (abaya, robe, long skirt) are detected from the mid-shin silhouette. Hip, seat, thigh, knee, calf and ankle girths, inseam and rise then become manual (tape) measurements; lengths stay automatic. Unstable tracking (no person or several people in >10% of frames) blocks the scan.
 - Pose detection has only been exercised on synthetic inputs in automated tests. A consented real capture test set
   is needed.
 - Registry definitions are paraphrased and not yet verified against ISO 8559-1.

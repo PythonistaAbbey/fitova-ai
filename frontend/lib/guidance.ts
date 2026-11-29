@@ -15,7 +15,7 @@ export const LM = {
 } as const;
 
 export const THRESHOLDS = {
-  version: "q-0.1.0-provisional",
+  version: "q-0.2.0-provisional",
   minMeanLuma: 70,
   maxMeanLuma: 210,
   minVisibility: 0.5,

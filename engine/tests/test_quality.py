@@ -111,3 +111,59 @@ def test_capture_drift_rule():
     r = assess_capture([], ["front", "back", "side_left", "side_right"], [], [], True, camera_drift_frac=[None, None, 0.0])
     assert IssueCode.CAMERA_MOVED not in codes(r)
     assert any(i.code == IssueCode.NOT_ASSESSED and "drift" in i.detail for i in r.issues)
+
+
+def _silhouette(legs_apart: bool, h: int = 400, w: int = 200) -> np.ndarray:
+    m = np.zeros((h, w), np.float32)
+    m[20:60, 85:115] = 1  # head
+    m[60:220, 60:140] = 1  # torso and hips
+    if legs_apart:
+        m[220:390, 62:95] = 1
+        m[220:390, 105:138] = 1
+    else:
+        m[220:390, 55:145] = 1  # robe or long skirt to the floor
+    return m
+
+
+def test_lower_silhouette_separates_legs_from_robe():
+    from fitova_engine.quality.metrics import lower_silhouette
+
+    legs = lower_silhouette(_silhouette(True))
+    robe = lower_silhouette(_silhouette(False))
+    assert legs.runs == 2 and not legs.single_wide_run
+    assert robe.runs == 1 and robe.single_wide_run
+    assert lower_silhouette(np.zeros((100, 100))) is None
+    # (H, W, 1) masks from MediaPipe are accepted
+    assert lower_silhouette(_silhouette(False)[..., None]).single_wide_run
+
+
+def test_loose_lower_garment_makes_lower_girths_manual():
+    from fitova_engine.quality import manual_required_measurements
+
+    r = assess_capture([], [], [], [], True, lower_single_wide_run=[True] * 8 + [False] * 2)
+    issue = next(i for i in r.issues if i.code == IssueCode.LOOSE_LOWER_GARMENT)
+    assert issue.severity.value == "warning"  # lengths remain measurable
+    manual = manual_required_measurements(r)
+    assert {"seat_circ", "inseam", "calf_circ"} <= manual and "stature" not in manual
+
+    fitted = assess_capture([], [], [], [], True, lower_single_wide_run=[False] * 9 + [True])
+    assert IssueCode.LOOSE_LOWER_GARMENT not in codes(fitted)
+    assert not manual_required_measurements(fitted)
+
+    few = assess_capture([], [], [], [], True, lower_single_wide_run=[True, True])
+    assert any(i.code == IssueCode.NOT_ASSESSED and "loose lower" in i.detail for i in few.issues)
+
+
+def test_affected_ids_exist_in_registry():
+    from fitova_engine.quality.assess import LOOSE_LOWER_AFFECTED
+    from fitova_engine.registry import load_registry
+
+    ids = {d.id.removesuffix("_left").removesuffix("_right") for d in load_registry().definitions}
+    assert set(LOOSE_LOWER_AFFECTED) <= ids
+
+
+def test_tracking_instability_blocks():
+    r = assess_capture([], [], [], [], True, tracking_lost=[True] * 3 + [False] * 17)
+    assert IssueCode.TRACKING_UNSTABLE in codes(r) and r.blocking
+    ok = assess_capture([], [], [], [], True, tracking_lost=[True] + [False] * 19)
+    assert IssueCode.TRACKING_UNSTABLE not in codes(ok)

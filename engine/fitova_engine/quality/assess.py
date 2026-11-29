@@ -18,7 +18,7 @@ import numpy as np
 from ..pipeline.pose import REQUIRED_BINS, FramePoses, PoseObservation
 from .metrics import FrameMetrics
 
-THRESHOLDS_VERSION = "q-0.1.0-provisional"
+THRESHOLDS_VERSION = "q-0.2.0-provisional"
 THRESHOLDS = {
     "min_sharpness": 60.0,  # Laplacian variance at 720p
     "min_mean_luma": 70.0,
@@ -34,7 +34,17 @@ THRESHOLDS = {
     "max_camera_shift_px": 3.0,  # per sampled frame pair, self-rotation mode
     "max_camera_drift_frac": 0.01,  # background displacement vs the first frame, as a fraction of frame height
     "max_scale_change": 0.06,  # relative change of body pixel height across capture (distance consistency)
+    "max_loose_lower_share": 0.6,  # share of frontal frames whose shins merge into one wide silhouette
+    "min_frontal_frames_for_garment_check": 5,
+    "max_tracking_loss_share": 0.10,  # share of frames with no person or more than one person detected
 }
+
+# Measurements that a loose lower garment (robe, abaya, jilbab, long or full skirt) hides.
+# Lengths that end at the floor or at landmarks above the hip remain measurable.
+LOOSE_LOWER_AFFECTED = (
+    "full_hip_circ", "seat_circ", "upper_thigh_circ", "mid_thigh_circ", "knee_circ", "calf_circ",
+    "ankle_circ", "inseam", "front_rise", "back_rise", "crotch_depth",
+)
 
 
 class Severity(str, Enum):
@@ -57,6 +67,8 @@ class IssueCode(str, Enum):
     ARMS_TOO_HIGH = "arms_too_high"
     CAMERA_MOVED = "camera_moved"
     DISTANCE_CHANGED = "distance_changed"
+    TRACKING_UNSTABLE = "tracking_unstable"
+    LOOSE_LOWER_GARMENT = "loose_lower_garment"
     INSUFFICIENT_VIEWS = "insufficient_views"
     MISSING_CALIBRATION = "missing_calibration"
     NOT_ASSESSED = "not_assessed"  # a check we cannot perform yet; never silently "passes"
@@ -77,6 +89,10 @@ GUIDANCE = {  # i18n keys -> English default text
     IssueCode.ARMS_TOO_HIGH: "Lower your arms: hold them slightly away from your sides, not straight out.",
     IssueCode.CAMERA_MOVED: "The camera moved. Place the phone on a stable surface and restart.",
     IssueCode.DISTANCE_CHANGED: "Stay on the same spot while you turn.",
+    IssueCode.TRACKING_UNSTABLE: ("The body could not be tracked reliably. Stand alone in front of a plain wall, "
+                                  "in clothing that contrasts with it."),
+    IssueCode.LOOSE_LOWER_GARMENT: ("Your clothing hides the shape of your legs and hips, so those measurements "
+                                    "need a tape measure. Lengths can still be measured."),
     IssueCode.INSUFFICIENT_VIEWS: "Turn slowly through a full circle so front, sides and back are captured.",
     IssueCode.MISSING_CALIBRATION: "Your scan requires calibration: enter your height or place the calibration sheet.",
     IssueCode.NOT_ASSESSED: "This check is not available yet.",
@@ -193,6 +209,8 @@ def assess_capture(
     has_calibration: bool,
     self_rotation: bool = True,
     camera_drift_frac: list[float | None] | None = None,
+    lower_single_wide_run: list[bool] | None = None,
+    tracking_lost: list[bool] | None = None,
 ) -> QualityReport:
     """Whole-capture checks: view coverage, camera stability, distance consistency, calibration."""
     T = THRESHOLDS
@@ -221,8 +239,30 @@ def assess_capture(
         spread = (np.percentile(h, 95) - np.percentile(h, 5)) / np.median(h)
         if spread > T["max_scale_change"]:
             r.add(IssueCode.DISTANCE_CHANGED, Severity.BLOCKING, f"height spread {spread:.1%}")
+    if tracking_lost:
+        share = sum(tracking_lost) / len(tracking_lost)
+        if share > T["max_tracking_loss_share"]:
+            r.add(IssueCode.TRACKING_UNSTABLE, Severity.BLOCKING,
+                  f"no person or several people detected in {share:.0%} of frames")
+    if lower_single_wide_run is None:
+        r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "loose lower garment check")
+    elif len(lower_single_wide_run) < T["min_frontal_frames_for_garment_check"]:
+        r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "loose lower garment check: too few front or back views")
+    elif sum(lower_single_wide_run) / len(lower_single_wide_run) >= T["max_loose_lower_share"]:
+        # A warning, not a block: lengths stay measurable; the affected girths are
+        # forced to manual entry by measurement gating (see manual_required_measurements).
+        r.add(IssueCode.LOOSE_LOWER_GARMENT, Severity.WARNING,
+              "manual: " + ", ".join(LOOSE_LOWER_AFFECTED))
     if not has_calibration:
         r.add(IssueCode.MISSING_CALIBRATION, Severity.BLOCKING)
     # Checks we do not implement yet are reported, not silently passed.
-    r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "shadow detection, loose-clothing detection")
+    r.add(IssueCode.NOT_ASSESSED, Severity.WARNING, "shadow detection, loose upper garment detection")
     return r
+
+
+def manual_required_measurements(report: QualityReport) -> set[str]:
+    """Measurement ids (without side suffix) that must be taken by hand because of capture conditions."""
+    out: set[str] = set()
+    if any(i.code == IssueCode.LOOSE_LOWER_GARMENT for i in report.issues):
+        out.update(LOOSE_LOWER_AFFECTED)
+    return out

@@ -112,3 +112,43 @@ def register_background(ref: np.ndarray, ref_bg: np.ndarray | None, cur: np.ndar
     scale = float(np.hypot(M[0, 0], M[1, 0]))
     rot = float(np.degrees(np.arctan2(M[1, 0], M[0, 0])))
     return Registration(float(M[0, 2]), float(M[1, 2]), rot, scale, int(inl.sum()))
+
+
+@dataclass(frozen=True)
+class LowerSilhouette:
+    """Silhouette cross-section at mid-shin height in a frontal or back view.
+
+    Fitted trousers or leggings show two separate legs (two runs). A long robe,
+    abaya, jilbab or full skirt shows a single wide run, and then the silhouette
+    describes the garment, not the legs.
+    """
+
+    runs: int
+    widest_to_hip_ratio: float  # widest run / silhouette width at mid-height
+
+    @property
+    def single_wide_run(self) -> bool:
+        return self.runs == 1 and self.widest_to_hip_ratio >= 0.5
+
+
+def lower_silhouette(mask: np.ndarray, level: float = 0.86, min_run_px: int = 4) -> LowerSilhouette | None:
+    """Analyse the silhouette at ``level`` of the body's vertical extent (0 = head top, 1 = soles).
+
+    Returns None when the mask is empty or too small to judge.
+    """
+    m = np.asarray(mask) > 0.5
+    if m.ndim == 3:
+        m = m[..., 0]
+    rows = np.where(m.any(axis=1))[0]
+    if rows.size < 40:
+        return None
+    top, bot = int(rows[0]), int(rows[-1])
+    y = int(top + level * (bot - top))
+    band = m[max(0, y - 2): y + 3].any(axis=0).astype(np.int8)
+    edges = np.diff(np.concatenate([[0], band, [0]]))
+    starts, ends = np.where(edges == 1)[0], np.where(edges == -1)[0]
+    widths = [int(e - s) for s, e in zip(starts, ends) if e - s >= min_run_px]
+    hip = int(m[int(top + 0.5 * (bot - top))].sum())
+    if not widths or hip < min_run_px:
+        return None
+    return LowerSilhouette(runs=len(widths), widest_to_hip_ratio=max(widths) / hip)

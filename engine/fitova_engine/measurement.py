@@ -71,13 +71,20 @@ def classify(
     validation: ValidationRecord | None = None,
     stage_reasons: tuple[str, ...] = (),
     is_demonstration_data: bool = False,
+    manual_required: frozenset[str] | set[str] = frozenset(),
 ) -> MeasurementResult:
+    """``manual_required`` holds base ids (side suffix stripped) that capture conditions hide,
+    e.g. from ``quality.manual_required_measurements`` when a loose lower garment was detected."""
     reasons: list[str] = list(stage_reasons)
     status = Status.REVIEW_REQUIRED
 
     if definition.feasibility == "tier_3_manual_first":
         status, value = Status.RESCAN_OR_MANUAL, None
         reasons.append("definition requires manual measurement or a specialised capture")
+    base_id = definition.id.removesuffix("_left").removesuffix("_right")
+    if base_id in manual_required and status != Status.RESCAN_OR_MANUAL:
+        status, value = Status.RESCAN_OR_MANUAL, None
+        reasons.append("hidden by clothing in this capture: take this measurement with a tape")
     if value is None and status != Status.RESCAN_OR_MANUAL:
         status = Status.RESCAN_OR_MANUAL
         reasons.append("engine could not estimate this measurement")
