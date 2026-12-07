@@ -4,7 +4,7 @@ export const metadata = { title: "How it works" };
 
 const steps = [
   ["Consent", "You choose what FITOVA may do with your scan. Model training is a separate opt-in, off by default."],
-  ["Prepare", "Close-fitting clothes, shoes off, a plain background and even light. Prop your phone at about waist height, 2 to 3 metres away."],
+  ["Prepare", "Close-fitting clothes, shoes off, a plain background and even light. Prop your phone at about waist height, about 2 metres away."],
   ["Calibrate", "Enter your recently measured barefoot height. Optional tape measurements make the scale more reliable."],
   ["Capture", "Stand with arms slightly away from your body and turn slowly on the spot. The live assistant tells you if anything needs fixing."],
   ["Quality check", "Our servers check the video again. If something isn't good enough, you're told exactly what to change."],

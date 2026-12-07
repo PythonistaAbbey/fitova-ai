@@ -12,7 +12,7 @@ const checklist = [
   "Remove shoes, jackets, bags, belts and bulky accessories. Tie back long hair.",
   "Stand in front of a plain wall that contrasts with your clothes, with nothing around you.",
   "Make the room evenly bright. Avoid a window directly behind you.",
-  "Place the phone upright at about waist height, 2 to 3 metres away, on a stable surface.",
+  "Place the phone upright at about waist height, about 2 metres away, on a stable surface. Your whole body should fill most of the screen.",
   "Keep your whole body visible, head to feet. Stand relaxed, arms slightly away from your body. Breathe normally.",
 ];
 
